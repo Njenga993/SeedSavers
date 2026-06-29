@@ -6,7 +6,7 @@ import {
   FaMapMarkerAlt,
   FaSeedling,
 } from "react-icons/fa";
-import conferencePoster from "../assets/conferenceposter.jpeg";
+import conferencePoster from "../assets/conference_main.jpeg";
 
 const EventPopup: React.FC = () => {
   const [show, setShow] = useState(false);
