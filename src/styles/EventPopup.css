@@ -33,6 +33,7 @@
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 2rem);
+  overflow-y: auto;
 }
 
 @keyframes popupSlideUp {
@@ -88,7 +89,7 @@
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: fill;
+  object-fit: cover;
 }
 
 /* Content Section - Bottom on mobile */
@@ -144,6 +145,7 @@
   gap: 0.4rem;
   font-size: 0.78rem;
   color: #374151;
+  line-height: 1.35;
 }
 
 .highlight-icon {
@@ -220,18 +222,21 @@
 @media (min-width: 768px) {
   .event-popup-card {
     flex-direction: row;
-    height: 420px;
+    height: auto;
+    min-height: 420px;
     max-height: calc(100vh - 2rem);
+    overflow-y: hidden;
   }
 
   .event-popup-content {
     width: 45%;
     padding: 2rem;
+    overflow-y: auto;
   }
 
   .event-popup-poster {
     width: 55%;
-    height: 100%;
+    height: auto;
   }
 
   .event-popup-content h2 {
@@ -255,7 +260,8 @@
 /* Large Desktop */
 @media (min-width: 1024px) {
   .event-popup-card {
-    height: 450px;
+    height: auto;
+    min-height: 450px;
     max-width: 900px;
   }
 

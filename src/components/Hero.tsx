@@ -1,144 +1,221 @@
-// src/components/Hero.tsx
-import { FaArrowRight, FaHandshake } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useEffect, useState } from 'react';
-import '../styles/hero.css';
+import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 
-// Import your images
-import slide1Image from '../assets/seed_pic.webp';
-import slide2Image from '../assets/Spectacular.webp';
-import slide3Image from '../assets/hero_1.webp';
+import heroImage from "../assets/hero_1.webp";
+import heroImage2 from "../assets/seed_pic.webp";
+import heroImage3 from "../assets/Spectacular.webp";
+
+import "../styles/hero.css";
+
+/* ----------------------------------------------------------------------------
+   Slide data
+   - Each slide has its own title, highlight (typed), description and CTA label.
+   - `image` is the background image for that slide. Right now all three slides
+     reuse the same imported heroImage; swap in extra imports
+     (e.g. import heroImage2 from "../assets/hero_2.webp") if you want a
+     different photo per slide.
+---------------------------------------------------------------------------- */
+type Slide = {
+  title: string;
+  highlight: string;
+  description: string; // may contain <strong>...</strong>
+  cta: string;
+  image: string;
+};
+
+const slides: Slide[] = [
+  {
+    title: "The Biggest Community Seed Bank Network",
+    highlight: "in Africa",
+    description:
+      'Preserving biodiversity through community seed sharing for a <strong>sustainable</strong> tomorrow.',
+    cta: "Join our movement",
+    image: heroImage2,
+  },
+  {
+    title: "Protect Our Heritage",
+    highlight: "Ancient Seeds, Modern Solutions",
+    description:
+      'Safeguarding <strong>traditional</strong> crop varieties that hold the key to our food security.',
+    cta: "Discover how",
+    image: heroImage3,
+  },
+  {
+    title: "Grow With Us",
+    highlight: "My Seeds. My Food. My Future.",
+    description:
+      'Building a network of <strong>seed guardians</strong> to combat climate change one seed at a time.',
+    cta: "Get involved",
+    image: heroImage,
+  },
+];
+
+const SLIDE_DURATION = 7000; // ms between slides
 
 const Hero = () => {
+  // `currentSlide` drives the background image + CTA label (swap immediately).
+  // `displayedSlide` drives the title + description (swaps after fade-out).
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [typedText, setTypedText] = useState('');
-  const [isTyping, setIsTyping] = useState(true);
+  const [displayedSlide, setDisplayedSlide] = useState(0);
 
-  const slides = [
-    {
-      image: slide1Image,
-      title: "The Biggest Community Seed Bank Network ",
-      highlight: "in Africa",
-      description: "Preserving biodiversity through community seed sharing for a <strong>sustainable</strong> tomorrow.",
-      cta: "Join our movement"
-    },
-    {
-      image: slide2Image,
-      title: "Protect Our Heritage",
-      highlight: "Ancient Seeds, Modern Solutions",
-      description: "Safeguarding <strong>traditional</strong> crop varieties that hold the key to our food security.",
-      cta: "Discover how"
-    },
-    {
-      image: slide3Image,
-      title: "Grow With Us",
-      highlight: "My Seeds. My Food. My Future.",
-      description: "Building a network of <strong>seed guardians</strong> to combat climate change one seed at a time.",
-      cta: "Get involved"
-    }
-  ];
+  const [typedText, setTypedText] = useState("");
+  const [cursorVisible, setCursorVisible] = useState(true);
 
-  // Typewriter effect
-  useEffect(() => {
-    setIsTyping(true);
-    const currentHighlight = slides[currentSlide].highlight;
+  const [titleOpacity, setTitleOpacity] = useState(1);
+  const [descOpacity, setDescOpacity] = useState(1);
+
+  const typingTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  /* ---------- Typewriter ---------- */
+  const typeText = (text: string) => {
+    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    setCursorVisible(true);
     let i = 0;
-    setTypedText('');
+    setTypedText("");
 
-    const typingInterval = setInterval(() => {
-      if (i <= currentHighlight.length) {
-        setTypedText(currentHighlight.slice(0, i));
-        i++;
+    const type = () => {
+      if (i <= text.length) {
+        setTypedText(text.slice(0, i));
+        i += 1;
+        typingTimeoutRef.current = setTimeout(type, 60);
       } else {
-        setIsTyping(false);
-        clearInterval(typingInterval);
+        setCursorVisible(false);
       }
-    }, 100);
+    };
 
-    return () => clearInterval(typingInterval);
-  }, [currentSlide]);
+    type();
+  };
 
-  // Auto-advance slides
+  /* ---------- Initial typewriter on mount ---------- */
   useEffect(() => {
-    const slideInterval = setInterval(() => {
-      setCurrentSlide(prev => (prev + 1) % slides.length);
-    }, 8000);
-
-    return () => clearInterval(slideInterval);
+    typeText(slides[0].highlight);
+    return () => {
+      if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  /* ---------- Auto slideshow ---------- */
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, SLIDE_DURATION);
+    return () => clearInterval(interval);
+  }, []);
+
+  /* ---------- Cross-fade title + description on slide change ---------- */
+  useEffect(() => {
+    if (currentSlide === displayedSlide) return;
+
+    const slide = slides[currentSlide];
+
+    // 1. Fade out current title + description.
+    setTitleOpacity(0);
+    setDescOpacity(0);
+
+    // 2. After the fade-out, swap text and fade back in.
+    const fadeTimer = setTimeout(() => {
+      setDisplayedSlide(currentSlide);
+      setTitleOpacity(1);
+      setDescOpacity(1);
+    }, 300);
+
+    // 3. Start the typewriter for the new highlight (small delay, like ref).
+    const typeTimer = setTimeout(() => {
+      typeText(slide.highlight);
+    }, 200);
+
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(typeTimer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentSlide]);
+
+  const textSlide = slides[displayedSlide]; // title + description source
+  const ctaSlide = slides[currentSlide];    // CTA label source
+
   return (
-    <section className="hero">
-      <AnimatePresence mode='wait'>
-        <motion.div
-          key={currentSlide}
-          className="hero-image"
-          initial={{ opacity: 1 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          style={{ backgroundImage: `url(${slides[currentSlide].image})` }}
-        >
-          <div className="image-overlay"></div>
-        </motion.div>
-      </AnimatePresence>
+    <div className="hero-wrapper">
+      <section className="hero">
+        {/* ---------- Background slides ---------- */}
+        <div className="hero-slides">
+          {slides.map((s, i) => (
+            <div
+              key={i}
+              className={`hero-slide${i === currentSlide ? " active" : ""}`}
+              style={{ backgroundImage: `url(${s.image})` }}
+            >
+              <div className="hero-slide-overlay" />
+            </div>
+          ))}
+        </div>
 
-      <div className="hero-content">
-        <div className="container">
-          <div className="hero-blur-overlay">
-            <AnimatePresence mode='wait'>
-              <motion.div
-                key={currentSlide}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.8 }}
-                className="hero-text-content"
+        {/* ---------- Content ---------- */}
+        <div className="hero-content">
+          <h1
+            className="hero-main-title"
+            style={{ opacity: titleOpacity }}
+          >
+            {textSlide.title}
+          </h1>
+
+          <div className="hero-highlight-container">
+            <span className="hero-highlight-text">
+              <span>{typedText}</span>
+              <span
+                className={`hero-typing-cursor${cursorVisible ? " visible" : ""}`}
               >
-                <motion.div
-                  initial={{ y: 20 }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <h1 className="main-title">
-                    {slides[currentSlide].title}
-                  </h1>
-                  <div className="highlight-container">
-                    <span className="highlight-text">
-                      {typedText}
-                      <span className={`typing-cursor ${isTyping ? 'visible' : ''}`}>|</span>
-                    </span>
-                  </div>
-                </motion.div>
+                |
+              </span>
+            </span>
+          </div>
 
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 1.5 }}
-                  className="description"
-                  dangerouslySetInnerHTML={{ __html: slides[currentSlide].description }}
-                />
-              </motion.div>
-            </AnimatePresence>
+          <p
+            className="hero-description"
+            style={{ opacity: descOpacity }}
+            dangerouslySetInnerHTML={{ __html: textSlide.description }}
+          />
+
+          {/* ---------- CTA buttons ---------- */}
+          <div className="hero-cta">
+            <Link to="/about" className="hero-btn">
+              Learn More
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </Link>
+
+            <Link to="/contact" className="hero-btn">
+              {ctaSlide.cta}
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </Link>
           </div>
         </div>
-      
-        <motion.div 
-          className="h-hero-cta"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2 }}
-        >
-          <Link to="/about" className="btn-primary">
-            Learn More <FaArrowRight />
-          </Link>
-          <Link to="/contact" className="btn-primary">
-            {slides[currentSlide].cta} <FaHandshake />
-          </Link>
-        </motion.div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 

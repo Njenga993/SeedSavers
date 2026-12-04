@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   FaFacebookF,  
@@ -26,7 +26,6 @@ interface NavItem {
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
   const location = useLocation();
   const navbarRef = useRef<HTMLDivElement>(null);
@@ -69,22 +68,17 @@ const Navbar = () => {
     });
   };
 
+  const handleClickOutside = (event: MouseEvent) => {
+    if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
+      closeAll();
+    }
+  };
+
+  // Removed scroll effect - navbar stays fixed at all times
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    
-    const handleClickOutside = (event: MouseEvent) => {
-      if (navbarRef.current && !navbarRef.current.contains(event.target as Node)) {
-        closeAll();
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
     document.addEventListener('mousedown', handleClickOutside);
-
     return () => {
-      window.removeEventListener('scroll', handleScroll);
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
@@ -98,12 +92,6 @@ const Navbar = () => {
     { 
       path: '/about', 
       label: 'Our Work',
-      dropdown: [
-        { path: '/about#about', label: 'About Us' },
-        { path: '/about#strategies', label: 'Our Strategies' },
-        { path: '/about#journey', label: 'Our Journey' },
-        { path: '/about#mission', label: 'Our work' }
-      ]
     },
     { path: '/volunteer', label: 'Volunteership' },
     { path: '/CommunitySeedBankPlatform', label: 'Seed Bank Platform' },
@@ -114,7 +102,6 @@ const Navbar = () => {
       label: 'News & Resources',
       dropdown: [
         { path: '/news-events', label: 'News & Events' },
-        { path: '/newsletter', label: 'Newsletter' },
         { path: '/resources', label: 'Resources' },
         { path: '/blog', label: 'Blogs' }
       ]
@@ -137,19 +124,11 @@ const Navbar = () => {
       </AnimatePresence>
 
       <header 
-        className={`s-header ${scrolled ? 's-scrolled' : ''}`}
+        className="s-header" // Removed scrolled conditional class
         ref={navbarRef}
       >
-        {/* TOP BAR */}
-        <motion.div 
-          className="s-top-bar"
-          initial={{ opacity: 1, height: 'auto' }}
-          animate={{ 
-            opacity: scrolled ? 0 : 1,
-            height: scrolled ? 0 : 'auto'
-          }}
-          transition={{ duration: 0.3 }}
-        >
+        {/* TOP BAR - Always visible */}
+        <div className="s-top-bar">
           <div className="s-container-top">
             <div className="s-social-icons">
               <a href="https://www.facebook.com/profile.php?id=100064035750734" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -172,19 +151,17 @@ const Navbar = () => {
               <Link to="/contact">Support Us</Link>
             </div>
           </div>
-        </motion.div>
+        </div>
 
-        {/* MAIN NAVIGATION */}
+        {/* MAIN NAVIGATION - Always solid background */}
         <nav className="s-main-nav">
           <div className="s-container-nav">
             <div className="s-logo-box">
               <Link to="/" onClick={scrollToTop}>
-                <motion.img 
+                <img 
                   src={logo} 
                   alt="Seed Savers Kenya" 
-                  initial={{ height: 60 }}
-                  animate={{ height: scrolled ? 45 : 60 }}
-                  transition={{ duration: 0.3 }}
+                  style={{ height: 60 }} // Fixed height
                 />
               </Link>
             </div>

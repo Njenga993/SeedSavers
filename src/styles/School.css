@@ -1,4 +1,4 @@
-/* src/styles/SeedSchool.css */
+/* src/styles/School.css */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
@@ -14,7 +14,7 @@
   --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.05);
   --shadow-medium: 0 10px 25px rgba(0, 0, 0, 0.1);
   --shadow-heavy: 0 15px 30px rgba(0, 0, 0, 0.15);
-  
+
   /* Typography System */
   --s-font: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
   --s-font-size-base: 16px;
@@ -104,53 +104,14 @@
   font-size: 1.2rem;
 }
 
-/* ===== TABS SECTION ===== */
-.school-tabs-section {
-  background-color: var(--white);
-  padding: 2rem 0;
-  box-shadow: var(--shadow-light);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.school-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.tab-button {
-  padding: 1rem clamp(1rem, 2vw, 2rem);
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: var(--s-font-weight-medium);
-  color: var(--medium-gray);
-  white-space: nowrap;
-}
-
-.tab-button.active {
-  border-bottom-color: var(--jungle-green);
-  color: var(--jungle-green);
-  font-weight: var(--s-font-weight-semibold);
-}
-
-.tab-button:hover {
-  color: var(--jungle-green);
-}
-
-/* ===== CONTENT SECTION ===== */
+/* ===== CONTENT SECTIONS ===== */
 .school-content {
   padding: 4rem 0;
+  animation: fadeIn 0.6s ease-out;
 }
 
-.tab-content {
-  animation: fadeIn 0.5s ease-out;
+.school-content.alt-bg {
+  background-color: var(--muted-green);
 }
 
 /* Upcoming School Styles */
@@ -353,6 +314,169 @@
   transform: translateY(-3px);
 }
 
+/* ===== SEED BOOT CAMP 2027: COHORTS ===== */
+.cohort-section {
+  margin: 3rem 0;
+}
+
+.cohort-section h4 {
+  color: var(--jungle-green);
+  margin-bottom: 2rem;
+  font-weight: var(--s-font-weight-semibold);
+  text-align: center;
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+}
+
+.cohort-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.cohort-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-top: 4px solid var(--jungle-green);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-light);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cohort-card.virtual {
+  border-top-color: var(--gold-accent);
+}
+
+.cohort-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-medium);
+}
+
+.cohort-badge {
+  align-self: flex-start;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  background: var(--muted-green);
+  color: var(--jungle-green);
+  font-size: 0.78rem;
+  font-weight: var(--s-font-weight-semibold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cohort-badge.virtual {
+  background: #fbf3d6;
+  color: #7a6112;
+}
+
+.cohort-card h5 {
+  margin: 0;
+  color: var(--jungle-green);
+  font-size: 1.35rem;
+  font-weight: var(--s-font-weight-bold);
+  line-height: 1.3;
+}
+
+.cohort-meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  color: var(--text-dark);
+  font-size: var(--s-font-size-small);
+  line-height: 1.5;
+}
+
+.cohort-icon {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--gold-accent);
+  font-size: 1rem;
+}
+
+.cohort-card .btn-primary {
+  margin-top: auto;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
+}
+
+/* ===== SEED BOOT CAMP 2027: WHAT YOU WILL LEARN ===== */
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.learn-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--muted-green);
+  padding: 1.35rem 1.5rem;
+  border-radius: 8px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.learn-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+}
+
+.learn-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--jungle-green);
+  color: var(--white);
+  font-weight: var(--s-font-weight-bold);
+  font-size: 0.95rem;
+}
+
+.learn-title {
+  color: var(--jungle-green);
+  font-weight: var(--s-font-weight-semibold);
+  font-size: var(--s-font-size-medium);
+  line-height: 1.4;
+}
+
+/* ===== SEED BOOT CAMP 2027: COST AND CONTACT ===== */
+.reg-detail li strong {
+  color: var(--jungle-green);
+}
+
+.contact-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  font-size: var(--s-font-size-medium);
+  color: var(--text-dark);
+  text-align: center;
+  flex-wrap: wrap;
+}
+
+.contact-icon {
+  color: var(--gold-accent);
+}
+
+.contact-line a {
+  color: var(--jungle-green);
+  font-weight: var(--s-font-weight-semibold);
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+.contact-line a:hover {
+  color: var(--text-dark);
+}
+
 /* Previous Schools Styles */
 .previous-schools {
   background: var(--white);
@@ -372,37 +496,12 @@
   margin-right: auto;
 }
 
-.schools-selector {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
-}
-
-.school-selector-btn {
-  padding: 0.8rem 1.5rem;
-  background: var(--muted-green);
-  border: none;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: var(--s-font-weight-medium);
-  font-size: 0.95rem;
-}
-
-.school-selector-btn.active {
-  background-color: var(--jungle-green);
-  color: var(--white);
-}
-
-.school-selector-btn:hover {
-  background-color: var(--jungle-green);
-  color: var(--white);
-}
-
 .school-detail {
-  animation: fadeIn 0.5s ease-out;
+  margin-bottom: 4rem;
+}
+
+.school-detail:last-of-type {
+  margin-bottom: 0;
 }
 
 .school-banner {
@@ -517,23 +616,6 @@
   left: 0;
 }
 
-.video-container {
-  position: relative;
-  padding-bottom: 56.25%; /* 16:9 ratio */
-  height: 0;
-  overflow: hidden;
-  border-radius: 10px; /* optional */
-}
-
-.video-container iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
 .video-section {
   margin-top: 3rem;
 }
@@ -552,6 +634,15 @@
   overflow: hidden;
   border-radius: 8px;
   background: var(--light-bg);
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
 }
 
 .video-placeholder {
@@ -582,59 +673,12 @@
   box-shadow: var(--shadow-light);
 }
 
-.gallery-selector {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 3rem;
-  flex-wrap: wrap;
-}
-
-.gallery-selector-btn {
-  padding: 0.8rem 1.5rem;
-  background: var(--muted-green);
-  border: none;
-  border-radius: 25px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: var(--s-font-weight-medium);
-  font-size: 0.95rem;
-}
-
-.gallery-selector-btn.active {
-  background-color: var(--jungle-green);
-  color: var(--white);
-}
-
-.gallery-selector-btn:hover {
-  background-color: var(--jungle-green);
-  color: var(--white);
-}
-
 .gallery-content h3 {
   color: var(--jungle-green);
   margin-bottom: 2rem;
   text-align: center;
   font-weight: var(--s-font-weight-bold);
   font-size: clamp(1.5rem, 3vw, 2rem);
-}
-
-.featured-video {
-  margin-bottom: 3rem;
-}
-
-.featured-video h4 {
-  color: var(--jungle-green);
-  margin-bottom: 1.5rem;
-  font-weight: var(--s-font-weight-semibold);
-  font-size: 1.3rem;
-}
-
-.photo-gallery h4 {
-  color: var(--jungle-green);
-  margin-bottom: 1.5rem;
-  font-weight: var(--s-font-weight-semibold);
-  font-size: 1.3rem;
 }
 
 .gallery-grid {
@@ -800,48 +844,25 @@
     flex-direction: column;
     gap: 1rem;
   }
-  
-  .school-tabs {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .tab-button {
-    width: 100%;
-    max-width: 300px;
-    text-align: center;
-    margin-bottom: 0.5rem;
-  }
-  
+
   .school-details {
     flex-direction: column;
     gap: 1rem;
   }
-  
+
   .highlight-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .registration-details {
     grid-template-columns: 1fr;
   }
-  
+
   .cta-buttons {
     flex-direction: column;
     align-items: center;
   }
-  
-  .schools-selector, .gallery-selector {
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .school-selector-btn, .gallery-selector-btn {
-    width: 100%;
-    max-width: 250px;
-  }
-  
+
   .gallery-grid {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
@@ -852,39 +873,67 @@
     min-height: 60vh;
     margin-top: 1.2rem;
   }
-  
+
   .S-hero-overlay {
     padding: 1.5rem;
   }
-  
+
   .upcoming-school, .previous-schools, .gallery-section {
     padding: 1.5rem;
   }
-  
+
   .school-header h2 {
     font-size: 1.8rem;
   }
-  
+
   .testimonials-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .partners-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
-  
+
   .partner-logo {
     padding: 1.5rem;
     min-height: 100px;
     font-size: 0.9rem;
   }
-  
+
   .registration-section {
     padding: 1.5rem;
   }
-  
+
   .highlight-card {
     padding: 1.5rem;
+  }
+}
+
+/* ===== SEED BOOT CAMP 2027: SMALL SCREENS ===== */
+@media (max-width: 768px) {
+  .cohort-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .learn-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cohort-card .btn-primary {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .cohort-card {
+    padding: 1.4rem;
+  }
+
+  .learn-card {
+    padding: 1.1rem 1.2rem;
   }
 }

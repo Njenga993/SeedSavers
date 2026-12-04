@@ -1,7 +1,7 @@
 import "../styles/NewsEvents.css";
 import SpectacularImage from '../assets/n.webp'; 
 import { Link } from 'react-router-dom';
-import { FaArrowRight, FaHandshake, FaCalendarAlt, FaMapMarkerAlt, FaPlayCircle, FaFileDownload, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaArrowRight, FaHandshake, FaCalendarAlt, FaMapMarkerAlt, FaPlayCircle, FaFileDownload, FaExternalLinkAlt, FaPhone } from 'react-icons/fa';
 import Image from '../assets/seedfair.webp';
 import Images from '../assets/cbs.webp';
 import Img from '../assets/seedaccess.webp';
@@ -331,34 +331,77 @@ const NewsEvents = () => {
           </div>
 
           <div className="ne-events-grid">
+            {/* Seed Boot Camp 2027 - April Cohort */}
             <div className="ne-event-card">
               <div className="ne-event-date">
-                <span className="ne-date-day">13th</span>
-                <span className="ne-date-month">April</span>
+                <span className="ne-date-day">19</span>
+                <span className="ne-date-month">Apr</span>
               </div>
               <div className="ne-event-content">
-                <h3>4th Seed Boot Camp 2026</h3>
+                <h3>Seed Boot Camp 2027 &mdash; April Cohort</h3>
                 <div className="ne-event-meta">
                   <span className="ne-meta-item">
                     <FaMapMarkerAlt /> Gilgil, Kenya
                   </span>
                   <span className="ne-meta-item">
-                    <FaCalendarAlt /> Deadline: April 6, 2026
+                    <FaCalendarAlt /> April 19&ndash;30, 2027
+                  </span>
+                  <span className="ne-meta-item">
+                    <FaPhone /> +254 712 451 777
                   </span>
                 </div>
                 <p className="ne-event-description">
-                  Intensive 2-week training on seed conservation, banking, and policy frameworks.
-                  Limited slots available for self-sponsored participants.
+                  A hands-on seed journey rooted in farmer knowledge and community
+                  practice. The two-week intensive covers seed security assessment,
+                  seed banking &amp; preservation, seed movement building, seed
+                  policies &amp; farmers' rights, and the use of judicial action in
+                  advocacy.
                 </p>
                 <div className="ne-event-footer">
                   <span className="ne-event-price">USD 1,000</span>
                   <Link to="/SeedSchool" className="ne-event-button">
-                    Learn More <FaArrowRight />
+                    Register <FaArrowRight />
                   </Link>
                 </div>
               </div>
             </div>
 
+            {/* Seed Boot Camp 2027 - September Cohort */}
+            <div className="ne-event-card">
+              <div className="ne-event-date">
+                <span className="ne-date-day">20</span>
+                <span className="ne-date-month">Sep</span>
+              </div>
+              <div className="ne-event-content">
+                <h3>Seed Boot Camp 2027 &mdash; September Cohort</h3>
+                <div className="ne-event-meta">
+                  <span className="ne-meta-item">
+                    <FaMapMarkerAlt /> Gilgil, Kenya
+                  </span>
+                  <span className="ne-meta-item">
+                    <FaCalendarAlt /> Sept 20 &ndash; Oct 1, 2027
+                  </span>
+                  <span className="ne-meta-item">
+                    <FaPhone /> +254 712 451 777
+                  </span>
+                </div>
+                <p className="ne-event-description">
+                  The same field-based curriculum offered in a second 2027 cohort.
+                  Two weeks of hands-on training in seed security, banking &amp;
+                  preservation, movement building, policy, and legal advocacy &mdash;
+                  inclusive of meals, accommodation, excursion, tuition, conference
+                  cost, and training materials.
+                </p>
+                <div className="ne-event-footer">
+                  <span className="ne-event-price">USD 1,000</span>
+                  <Link to="/SeedSchool" className="ne-event-button">
+                    Register <FaArrowRight />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Incubation Program */}
             <div className="ne-event-card">
               <div className="ne-event-date ne-event-date-open">
                 <span className="ne-date-day">Open</span>
@@ -368,15 +411,16 @@ const NewsEvents = () => {
                 <h3>Incubation Program</h3>
                 <div className="ne-event-meta">
                   <span className="ne-meta-item">
-                    <FaMapMarkerAlt /> Baringo & Gilgil
+                    <FaMapMarkerAlt /> Baringo &amp; Gilgil
                   </span>
                   <span className="ne-meta-item">
                     <FaCalendarAlt /> Ongoing
                   </span>
                 </div>
                 <p className="ne-event-description">
-                  This program accelerates impact by supporting solutions that enhance food and seed system 
-                  resilience through innovation, collaboration, and capacity building.
+                  This program accelerates impact by supporting solutions that
+                  enhance food and seed system resilience through innovation,
+                  collaboration, and capacity building.
                 </p>
                 <div className="ne-event-footer">
                   <Link to="/incubation-program" className="ne-event-button">

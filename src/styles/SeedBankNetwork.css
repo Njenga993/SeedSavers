@@ -1,0 +1,185 @@
+/* src/styles/SeedBankNetwork.css */
+/* Self-contained styles for the Seed Bank Network block.
+   Scoped with the "sbn-" prefix so this can be lifted out and
+   dropped into a WordPress HTML/Custom HTML widget on its own. */
+
+.sbn-network-section {
+  font-family: 'Inter', sans-serif;
+  padding: 4rem 0;
+  background-color: var(--light-bg, #f8f9f6);
+  color: var(--text-dark, #333333);
+}
+
+.sbn-network-section h2 {
+  color: var(--jungle-green, #235835);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sbn-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+.sbn-section-intro {
+  font-size: clamp(1.1rem, 2vw, 1.2rem);
+  color: var(--medium-gray, #666666);
+  margin-bottom: 3rem;
+  text-align: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.sbn-counties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.sbn-county-card {
+  background: var(--jungle-green, #235835);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-light, 0 5px 15px rgba(0, 0, 0, 0.05));
+  transition: transform 0.3s ease;
+}
+
+.sbn-county-card:hover {
+  transform: translateY(-3px);
+}
+
+.sbn-county-header {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #2c5e3a, var(--jungle-green, #235835));
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sbn-county-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.sbn-county-stats {
+  background: #235835;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+}
+
+.sbn-county-seedbanks {
+  padding: 1.5rem;
+  background: var(--jungle-green, #235835);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.sbn-seedbanks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.sbn-seedbank-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.8rem;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease;
+}
+
+.sbn-seedbank-item:hover {
+  transform: translateX(5px);
+}
+
+.sbn-seedbank-id {
+  background: var(--gold-accent, #d4af37);
+  color: var(--jungle-green, #235835);
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.sbn-seedbank-name {
+  font-size: 0.95rem;
+  color: var(--text-dark, #333333);
+}
+
+/* Map Section */
+.sbn-map-section {
+  margin-top: 4rem;
+  text-align: center;
+}
+
+.sbn-map-section h3 {
+  color: var(--jungle-green, #235835);
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 3vw, 1.8rem);
+}
+
+.sbn-map-section p {
+  color: var(--medium-gray, #666666);
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.sbn-map-container {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium, 0 10px 25px rgba(0, 0, 0, 0.1));
+  margin: 0 auto;
+  max-width: 1000px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sbn-counties-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sbn-county-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .sbn-seedbanks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .sbn-container {
+    padding: 0 1rem;
+  }
+
+  .sbn-network-section h2 {
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,370 @@
+/* ═══════════════════════════════════════════
+   ThreePillars Component — Standalone CSS
+   ═══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── Tokens (mirrors site-wide vars) ── */
+.pillars-section {
+  --p-green: #235835;
+  --p-green-dark: #1a4028;
+  --p-green-light: #e8f5e9;
+  --p-gold: #d4af37;
+  --p-gold-light: #f5ecd0;
+  --p-text: #333333;
+  --p-text-muted: #666666;
+  --p-white: #ffffff;
+  --p-bg: #f8f9f6;
+  --p-border: #e0e0e0;
+  --p-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --p-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  background: var(--p-white);
+  color: var(--p-text);
+}
+
+.pillars-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+/* ── Header ── */
+.pillars-label {
+  display: block;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--p-gold);
+  margin-bottom: 0.75rem;
+}
+
+.pillars-title {
+  text-align: center;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--p-green);
+  margin: 0 0 1rem;
+  line-height: 1.25;
+}
+
+.pillars-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--p-green);
+  margin: 1rem auto 0;
+}
+
+.pillars-subtitle {
+  text-align: center;
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--p-text-muted);
+  max-width: 640px;
+  margin: 1.25rem auto 0;
+  line-height: 1.7;
+}
+
+/* ── Grid ── */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+/* ── Card ── */
+.pillar-card {
+  position: relative;
+  background: var(--p-green-light);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--p-shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--p-shadow-md);
+}
+
+.pillar-card-accent {
+  height: 4px;
+  background: var(--p-gold);
+  flex-shrink: 0;
+}
+
+/* Card header with number */
+.pillar-card-header {
+  padding: 1.5rem 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.pillar-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--p-gold);
+  color: var(--p-green-dark);
+  font-size: 0.85rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.pillar-card-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--p-green);
+  line-height: 1.3;
+}
+
+/* Summary */
+.pillar-summary {
+  padding: 0.75rem 1.5rem 0;
+  font-size: 0.95rem;
+  color: var(--p-text-muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Image */
+.pillar-image-wrap {
+  margin: 1.25rem 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pillar-image-wrap img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.pillar-card:hover .pillar-image-wrap img {
+  transform: scale(1.05);
+}
+
+/* ── Sub-strategies (accordion) ── */
+.pillar-sub-list {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.pillar-sub {
+  border: 1px solid var(--p-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--p-white);
+  transition: border-color 0.2s ease;
+}
+
+.pillar-sub:hover {
+  border-color: var(--p-gold);
+}
+
+.pillar-sub--open {
+  border-color: var(--p-gold);
+}
+
+.pillar-sub-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+
+.pillar-sub-trigger:hover {
+  background: var(--p-green-light);
+}
+
+.pillar-sub-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--p-green);
+  line-height: 1.4;
+}
+
+.pillar-sub-icon {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--p-green);
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Expanded body */
+.pillar-sub-body {
+  padding: 0 1rem 1rem;
+  animation: pillarSlideDown 0.3s ease;
+}
+
+@keyframes pillarSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pillar-sub-image {
+  margin-bottom: 0.85rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pillar-sub-image img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.pillar-points {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.85rem;
+}
+
+.pillar-points li {
+  padding: 0.45rem 0 0.45rem 1.35rem;
+  border-bottom: 1px solid var(--p-border);
+  font-size: 0.9rem;
+  color: var(--p-text);
+  line-height: 1.55;
+  position: relative;
+}
+
+.pillar-points li:last-child {
+  border-bottom: none;
+}
+
+.pillar-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p-green);
+}
+
+.pillar-impact {
+  background: var(--p-gold-light);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--p-text);
+  line-height: 1.5;
+  border-left: 3px solid var(--p-gold);
+}
+
+.pillar-impact strong {
+  color: var(--p-green-dark);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Push 3rd card full-width */
+  .pillar-card:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-card:nth-child(3) {
+    max-width: none;
+  }
+
+  .pillar-image-wrap {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .pillar-sub-list {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .pillar-sub-image img {
+    height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pillar-card-header {
+    padding: 1.25rem 1.25rem 0;
+  }
+
+  .pillar-summary {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .pillar-image-wrap {
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+  }
+
+  .pillar-sub-list {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .pillar-image-wrap img {
+    height: 150px;
+  }
+
+  .pillar-sub-image img {
+    height: 120px;
+  }
+}

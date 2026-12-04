@@ -84,60 +84,20 @@
   opacity: 0.9;
 }
 
-/* Tabs Navigation */
-.csbp-platform-tabs {
-  background-color: var(--white);
-  padding: 2rem 0;
-  box-shadow: var(--shadow-light);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.csbp-tabs {
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.csbp-tab-button {
-  padding: 1rem clamp(1rem, 2vw, 2rem);
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-weight: 500;
-  color: var(--medium-gray);
-  white-space: nowrap;
-}
-
-.csbp-tab-button.csbp-active {
-  border-bottom-color: var(--jungle-green);
-  color: var(--jungle-green);
-  font-weight: 600;
-}
-
-.csbp-tab-button:hover {
-  color: var(--jungle-green);
-}
-
-/* Content Section */
+/* Content Sections */
 .csbp-platform-content {
   padding: 4rem 0;
   background-color: var(--light-bg);
+}
+
+.csbp-platform-content.csbp-alt-bg {
+  background-color: var(--white);
 }
 
 .csbp-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 clamp(1rem, 3vw, 2rem);
-}
-
-.csbp-tab-content {
-  animation: csbp-fadeIn 0.5s ease;
 }
 
 .csbp-content-grid {
@@ -147,7 +107,8 @@
   align-items: start;
 }
 
-.csbp-text-content h2 {
+.csbp-text-content h2,
+.csbp-platform-content > .csbp-container > h2 {
   color: var(--jungle-green);
   font-size: clamp(2rem, 4vw, 2.5rem);
   margin-bottom: 1.5rem;
@@ -225,151 +186,7 @@
   line-height: 1.6;
 }
 
-/* Network Tab */
-.csbp-section-intro {
-  font-size: clamp(1.1rem, 2vw, 1.2rem);
-  color: var(--medium-gray);
-  margin-bottom: 3rem;
-  text-align: center;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-}
-
-.csbp-counties-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-.csbp-county-card {
-  background: var(--jungle-green);
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow-light);
-  transition: transform 0.3s ease;
-}
-
-.csbp-county-card:hover {
-  transform: translateY(-3px);
-}
-
-.csbp-county-header {
-  padding: 1.5rem;
-  background: linear-gradient(135deg, #2c5e3a, var(--jungle-green));
-  color: white;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.csbp-county-header:hover {
-  background: linear-gradient(135deg, #2c5e3a, var(--jungle-green));
-}
-
-.csbp-county-header h3 {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.csbp-county-stats {
-  background: #235835;
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.csbp-expand-icon {
-  font-size: 1.2rem;
-  font-weight: bold;
-  color:white;
-}
-
-.csbp-county-seedbanks {
-  padding: 1.5rem;
-  background: var(--jungle-green);
-  max-height: 400px;
-  overflow-y: auto;
-}
-
-.csbp-seedbanks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
-}
-
-.csbp-seedbank-item {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.8rem;
-  background: var(--white);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease;
-}
-
-.csbp-seedbank-item:hover {
-  transform: translateX(5px);
-}
-
-.csbp-seedbank-id {
-  background: var(--gold-accent);
-  color: var(--jungle-green);
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.8rem;
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.csbp-seedbank-name {
-  font-size: 0.95rem;
-  color: var(--text-dark);
-}
-
-/* Map Section */
-.csbp-map-section {
-  margin-top: 4rem;
-  text-align: center;
-}
-
-.csbp-map-section h3 {
-  color: var(--jungle-green);
-  margin-bottom: 1rem;
-  font-size: clamp(1.5rem, 3vw, 1.8rem);
-}
-
-.csbp-map-section p {
-  color: var(--medium-gray);
-  margin-bottom: 2rem;
-  max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-}
-
-.csbp-map-container {
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: var(--shadow-medium);
-  margin: 0 auto;
-  max-width: 1000px;
-}
-
-/* Values Tab */
+/* Values Section */
 .csbp-values-content {
   max-width: 1000px;
   margin: 0 auto;
@@ -495,7 +312,7 @@
   left: 0;
 }
 
-/* Contact Tab */
+/* Contact Section */
 .csbp-contact-content h2 {
   color: var(--jungle-green);
   text-align: center;
@@ -522,7 +339,7 @@
 }
 
 .csbp-contact-info, .csbp-involvement-options {
-  background: var(--white);
+  background: var(--light-bg);
   padding: 2rem;
   border-radius: 12px;
   box-shadow: var(--shadow-light);
@@ -565,7 +382,7 @@
 }
 
 .csbp-option-card {
-  background: var(--light-bg);
+  background: var(--white);
   padding: 1.5rem;
   border-radius: 8px;
   margin-bottom: 1rem;
@@ -594,77 +411,18 @@
   line-height: 1.6;
 }
 
-.csbp-newsletter-section {
-  background: var(--white);
-  padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: var(--shadow-light);
-  text-align: center;
-}
-
-.csbp-newsletter-section h3 {
-  color: var(--jungle-green);
-  margin-bottom: 1rem;
-  font-size: 1.5rem;
-  font-weight: 600;
-}
-
-.csbp-newsletter-section p {
-  color: var(--medium-gray);
-  margin-bottom: 2rem;
-  line-height: 1.6;
-}
-
-.csbp-newsletter-form {
-  display: flex;
-  gap: 1rem;
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-.csbp-newsletter-form input {
-  flex: 1;
-  padding: 0.8rem 1.2rem;
-  border: 1px solid var(--light-gray);
-  border-radius: 5px;
-  font-size: 1rem;
-  min-width: 0;
-}
-
-.csbp-subscribe-btn {
-  padding: 0.8rem 1.5rem;
-  background: var(--jungle-green);
-  color: var(--white);
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: 600;
-  transition: background 0.3s ease;
-  white-space: nowrap;
-}
-
-.csbp-subscribe-btn:hover {
-  background: #2c5e3a;
-}
-
-/* Animations */
-@keyframes csbp-fadeIn {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 /* Responsive Design */
 @media (max-width: 1024px) {
   .csbp-content-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  
+
   .csbp-governance-content {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  
+
   .csbp-contact-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -675,43 +433,12 @@
   .csbp-hero {
     min-height: 60vh;
   }
-  
+
   .csbp-hero-overlay {
     padding: 2rem 1.5rem;
   }
-  
-  .csbp-tabs {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  
-  .csbp-tab-button {
-    width: 100%;
-    max-width: 250px;
-    margin-bottom: 0.5rem;
-    text-align: center;
-  }
-  
-  .csbp-counties-grid {
-    grid-template-columns: 1fr;
-  }
-  
+
   .csbp-impact-grid, .csbp-values-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .csbp-newsletter-form {
-    flex-direction: column;
-  }
-  
-  .csbp-county-header {
-    flex-direction: column;
-    text-align: center;
-    gap: 1rem;
-  }
-  
-  .csbp-seedbanks-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -721,30 +448,31 @@
     padding: 0 1rem;
     margin-top: 1.2rem;
   }
-  
+
   .csbp-hero-overlay {
     padding: 1.5rem;
   }
-  
-  .csbp-text-content h2 {
+
+  .csbp-text-content h2,
+  .csbp-platform-content > .csbp-container > h2 {
     font-size: 1.8rem;
   }
-  
+
   .csbp-hero-stats {
     flex-direction: column;
     gap: 1.5rem;
   }
-  
+
   .csbp-option-card {
     flex-direction: column;
     text-align: center;
     gap: 0.5rem;
   }
-  
+
   .csbp-option-icon {
     align-self: center;
   }
-  
+
   .csbp-governance-list li {
     font-size: 0.95rem;
   }

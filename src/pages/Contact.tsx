@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import emailjs from '@emailjs/browser';
+import React from 'react';
 import {
   FaMapMarkerAlt,
   FaPhone,
   FaEnvelope,
-  FaHandHoldingHeart
+  FaHandHoldingHeart,
+  FaArrowRight
 } from 'react-icons/fa';
 import '../styles/Contact.css';
 import SpectacularImage from '../assets/hero_1.webp';
@@ -15,88 +15,42 @@ type ContactMethod = {
   title: string;
   details: string[];
   description?: string;
+  href?: string;
 };
 
+// CyberSource secure pay-by-link — opens in a new tab so we never leave the site
+const DONATION_LINK =
+  'https://ebc2.cybersource.com/ebc2/payByLink/pay/KQKnpAFnYJzmTZfmcSH0AbUbYPACHftJGffHAhOYRuEmGdP5fv9oV2mCo9MLB1ha';
+
 const ContactPage: React.FC = () => {
-  // --- Contact Form State ---
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  const [statusMessage, setStatusMessage] = useState<string | null>(null);
-
-  // --- Handlers ---
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.id]: e.target.value });
-  };
-
-  const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-
-    // Send email to Seed Savers inbox
-    emailjs
-      .send(
-        'service_gpw095d', // service ID
-        'template_ck2k9xf', // main template ID
-        {
-          user_name: formData.name,
-          user_email: formData.email,
-          subject: formData.subject,
-          message: formData.message
-        },
-        'W7z6fDytLu4t06Ihf' // public key
-      )
-      .then(() => {
-        setStatusMessage('✅ Thank you! Your message was sent successfully.');
-        setFormData({ name: '', email: '', subject: '', message: '' });
-
-        // Send auto-reply to user (non-blocking)
-        emailjs
-          .send(
-            'service_gpw095d',
-            'template_hng5blt', // auto-reply template ID
-            {
-              user_name: formData.name,
-              subject: formData.subject,
-              reply_to: formData.email
-            },
-            'W7z6fDytLu4t06Ihf'
-          )
-          .catch((error) => {
-            console.error('Auto-reply failed:', error);
-          });
-      })
-      .catch((error) => {
-        console.error('EmailJS Error:', error);
-        setStatusMessage('❌ Failed to send the message. Please try again later.');
-      });
-  };
-
   const contactMethods: ContactMethod[] = [
     {
       icon: <FaMapMarkerAlt className="contact-method-icon" />,
       title: 'Our Headquarters',
-      details: ['Diatomite, Off Nakuru – Nairobi Highway, Gilgil, Kenya P.O. BOX 334 -20116 '],
-      description: 'Main administrative office'
+      details: ['Diatomite, Off Nakuru – Nairobi Highway, Gilgil, Kenya'],
+      description: 'P.O. BOX 334 - 20116 · Main administrative office'
     },
     {
       icon: <FaPhone className="contact-method-icon" />,
       title: 'Call Us',
       details: ['0712 451777'],
-      description: 'Monday-Friday, 8am-5pm EAT'
+      description: 'Monday – Friday, 8am – 5pm EAT',
+      href: 'tel:+254712451777'
     },
     {
       icon: <FaEnvelope className="contact-method-icon" />,
       title: 'Email Us',
-      details: ['info@seedsaverskenya.org']
+      details: ['info@seedsaverskenya.org'],
+      href: 'mailto:info@seedsaverskenya.org'
     }
   ];
 
+  const handleDonateClick = () => {
+    window.open(DONATION_LINK, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <div className="contact-page">
-      {/* SEO Component */}
       <SEO
         title="Contact Seed Savers Network Kenya | Get in Touch for Seed Conservation & Training"
         description="Contact Seed Savers Network Kenya for inquiries on indigenous seed conservation, Seed School training, farmer partnerships, volunteering, and community seed banking. Our team is ready to help."
@@ -151,84 +105,57 @@ const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Main Contact Section */}
+      {/* Contact Information — Full Width */}
       <div className="contact-container">
-        <div className="contact-grid">
-          {/* Contact Form */}
-          <section className="contact-form-section">
-            <h2>Send Us a Message</h2>
-            <form className="contact-form" onSubmit={sendEmail}>
-              <div className="contact-form-group">
-                <label htmlFor="name">Full Name</label>
-                <input type="text" id="name" value={formData.name} onChange={handleChange} required />
-              </div>
+        <section className="contact-info-section contact-info-section--full">
+          <div className="contact-info-inner">
+            <div className="contact-info-text">
+              <h2>Contact Information</h2>
+              <p className="contact-info-lead">
+                Whether you're a farmer looking to join a seed bank, a partner
+                exploring collaboration, or a supporter wanting to contribute —
+                we'd love to hear from you.
+              </p>
+            </div>
 
-              <div className="contact-form-group">
-                <label htmlFor="email">Email Address</label>
-                <input type="email" id="email" value={formData.email} onChange={handleChange} required />
-              </div>
-
-              <div className="contact-form-group">
-                <label htmlFor="subject">Subject</label>
-                <select id="subject" value={formData.subject} onChange={handleChange} required>
-                  <option value="">Select a topic</option>
-                  <option value="donation">Donation Inquiry</option>
-                  <option value="partnership">Partnership Opportunity</option>
-                  <option value="volunteer">Volunteer Program</option>
-                  <option value="training">Seed School Information</option>
-                  <option value="other">Other</option>
-                </select>
-              </div>
-
-              <div className="contact-form-group">
-                <label htmlFor="message">Your Message</label>
-                <textarea id="message" value={formData.message} onChange={handleChange} required></textarea>
-              </div>
-
-              <button type="submit" className="contact-submit-btn">
-                Send Message
-              </button>
-
-              {/* Success/Error Message */}
-              {statusMessage && (
-                <p className="contact-form-status">{statusMessage}</p>
-              )}
-            </form>
-          </section>
-
-          {/* Contact Information */}
-          <section className="contact-info-section">
-            <h2>Contact Information</h2>
             <div className="contact-methods">
-              {contactMethods.map((method, index) => (
-                <div key={index} className="contact-method">
-                  <div className="contact-method-icon-container">
-                    {method.icon}
-                  </div>
-                  <div className="contact-method-content">
-                    <h3>{method.title}</h3>
-                    <div className="contact-method-details">
-                      {method.details.map((detail, i) => (
-                        <p key={i}>{detail}</p>
-                      ))}
+              {contactMethods.map((method, index) => {
+                const Wrapper = method.href ? 'a' : 'div';
+                const wrapperProps = method.href
+                  ? { href: method.href, className: 'contact-method' }
+                  : { className: 'contact-method' };
+
+                return (
+                  <Wrapper key={index} {...wrapperProps}>
+                    <div className="contact-method-icon-container">
+                      {method.icon}
                     </div>
-                    {method.description && (
-                      <p className="contact-method-description">{method.description}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
+                    <div className="contact-method-content">
+                      <h3>{method.title}</h3>
+                      <div className="contact-method-details">
+                        {method.details.map((detail, i) => (
+                          <p key={i}>{detail}</p>
+                        ))}
+                      </div>
+                      {method.description && (
+                        <p className="contact-method-description">{method.description}</p>
+                      )}
+                    </div>
+                  </Wrapper>
+                );
+              })}
             </div>
 
             <div className="contact-office-image-container">
               <img
                 src={SpectacularImage}
-                alt="Seed Savers Office"
+                alt="Seed Savers Network office in Gilgil, Kenya"
                 className="contact-office-image"
+                loading="lazy"
               />
             </div>
-          </section>
-        </div>
+          </div>
+        </section>
 
         {/* Map Section */}
         <section className="contact-map-section">
@@ -246,25 +173,24 @@ const ContactPage: React.FC = () => {
           </div>
         </section>
 
-        {/* Donation CTA - Only Inactive Button */}
+        {/* Donation CTA */}
         <section className="contact-donation-cta">
+          <FaHandHoldingHeart className="contact-donation-icon" aria-hidden="true" />
           <div className="contact-donation-content">
-            <div className="contact-donation-icon">
-              <FaHandHoldingHeart />
-            </div>
-            <h2>Support Seed Sovereignty</h2>
+            <h2>Support Our Mission</h2>
             <p>
-              Your donation helps us empower farmers, conserve indigenous seeds,
-              and promote sustainable agriculture across Kenya and beyond.
-              Every contribution — big or small — makes a lasting impact.
+              Your contributions help us preserve indigenous seeds and support
+              local farmers. Join us in promoting seed sovereignty and sustainable agriculture.
             </p>
-            <div className="contact-cta-buttons">
-              <button 
-                className="contact-cta-button contact-cta-button-inactive"
-                disabled
-                title="Online donations coming soon"
+            <div className="contact-donation-buttons">
+              <button
+                type="button"
+                className="contact-donation-button"
+                onClick={handleDonateClick}
+                aria-label="Donate Now, opens in a new tab"
               >
-                Donate Now
+                <span>Donate Now</span>
+                <FaArrowRight className="contact-donation-button-arrow" aria-hidden="true" />
               </button>
             </div>
           </div>

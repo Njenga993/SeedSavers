@@ -4,9 +4,22 @@ import {
   FaArrowRight,
   FaCalendar,
   FaMapMarkerAlt,
+  FaLaptop,
   FaSeedling,
 } from "react-icons/fa";
-import conferencePoster from "../assets/conference_main.jpeg";
+// Save the Seed Boot Camp 2027 poster in src/assets with this name
+// (or change the file name here to match yours).
+import bootCampPoster from "../assets/2027_cohort.png";
+
+const REGISTER_URL = "https://register.seedfoodculturetourism.org/";
+// Change this to the page on your site that describes the Seed School.
+const LEARN_MORE_URL = "https://seedsaverskenya.org/seedschool";
+
+const COHORTS = [
+  { key: "april", label: "April (Physical)", dates: "19th – 30th April 2027", virtual: false },
+  { key: "june", label: "June (Virtual)", dates: "7th – 11th June 2027", virtual: true },
+  { key: "september", label: "September (Physical)", dates: "20th Sep – 1st Oct 2027", virtual: false },
+];
 
 const EventPopup: React.FC = () => {
   const [show, setShow] = useState(false);
@@ -28,6 +41,7 @@ const EventPopup: React.FC = () => {
 
   const handleTouchStart = (e: React.TouchEvent) => {
     startY.current = e.touches[0].clientY;
+    currentY.current = e.touches[0].clientY;
     isDragging.current = true;
   };
 
@@ -86,37 +100,38 @@ const EventPopup: React.FC = () => {
 
         <div className="event-popup-content">
           <span className="event-popup-badge">
-            <FaSeedling /> Eastern Africa's First
+            <FaSeedling /> Registration Open
           </span>
 
-          <h2 id="popup-title">
-            1st Eastern Africa Indigenous Seeds Conference 2026
-          </h2>
+          <h2 id="popup-title">Seed Boot Camp 2027</h2>
 
           <p className="event-popup-subtitle">
-            Building farmer managed seed system community of practice (COP) For
-            a Resilient EASTERN AFRICA Region.
-          </p>
-          <p className="event-popup-subtitle">
-            Theme: Realizing the Right to Food through Seed Sovereignty
+            Learn how to protect, save and share our seeds. Three cohorts to
+            choose from.
           </p>
 
           <div className="event-popup-highlights">
-            <div className="highlight-item">
-              <FaCalendar className="highlight-icon" />
-              <span>📅 17th – 20th November 2026</span>
-            </div>
+            {COHORTS.map((c) => (
+              <div className="highlight-item" key={c.key}>
+                {c.virtual ? (
+                  <FaLaptop className="highlight-icon" />
+                ) : (
+                  <FaCalendar className="highlight-icon" />
+                )}
+                <span>
+                  <strong>{c.label}:</strong> {c.dates}
+                </span>
+              </div>
+            ))}
             <div className="highlight-item">
               <FaMapMarkerAlt className="highlight-icon" />
-              <span>
-                📍 Catholic university of Eastern Africa, Nairobi, Kenya
-              </span>
+              <span>Gilgil, Kenya (physical cohorts) · USD 1,000</span>
             </div>
           </div>
 
           <div className="event-popup-actions">
             <a
-              href="https://eaindigenousseedconference.org/register"
+              href={REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="event-popup-cta primary"
@@ -124,7 +139,7 @@ const EventPopup: React.FC = () => {
               Register Now <FaArrowRight />
             </a>
             <a
-              href="https://eaindigenousseedconference.org/"
+              href={LEARN_MORE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="event-popup-cta secondary"
@@ -135,10 +150,7 @@ const EventPopup: React.FC = () => {
         </div>
 
         <div className="event-popup-poster">
-          <img
-            src={conferencePoster}
-            alt="1st Eastern Africa Indigenous Seeds Conference"
-          />
+          <img src={bootCampPoster} alt="Seed Boot Camp 2027" />
         </div>
       </div>
     </div>

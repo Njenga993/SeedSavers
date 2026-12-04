@@ -13,7 +13,7 @@
   --s-shadow-md: 0 4px 6px rgba(0,0,0,0.1);
   --s-shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
   --s-transition: all 0.3s ease;
-
+  
   /* Typography */
   --s-font: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
   --s-font-size-base: 16px;
@@ -33,23 +33,17 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  transition: var(--s-transition);
+  background: #2F4B26; /* Always solid background */
+  box-shadow: var(--s-shadow-md);
 }
 
-.s-header.s-scrolled {
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: var(--s-shadow-lg);
-  backdrop-filter: blur(10px);
-}
-
-/* Top Bar */
+/* Top Bar - Always visible */
 .s-top-bar {
   background-color: white;
   color: var(--s-text-dark);
   padding: 0.5rem 0;
   font-size: var(--s-font-size-small);
   font-weight: var(--s-font-weight-medium);
-  transition: var(--s-transition);
   border-bottom: 1px solid #eaeaea;
 }
 
@@ -89,15 +83,11 @@
   color: var(--s-primary);
 }
 
-/* Main Navigation */
+/* Main Navigation - Always solid */
 .s-main-nav {
-  background-color: #2F4B26;
+  background-color: #2F4B26; /* Always solid, no transparency */
   padding: 0.5rem 0;
   transition: var(--s-transition);
-}
-
-.s-header.s-scrolled .s-main-nav {
-  background: transparent;
 }
 
 .s-container-nav {
@@ -116,11 +106,10 @@
 
 .s-logo-box img {
   height: 60px;
-  transition: var(--s-transition);
   display: block;
 }
 
-/* Navigation Links - FIXED FOR LARGE SCREENS */
+/* Navigation Links - Always white text */
 .s-nav-links {
   list-style: none;
   display: flex;
@@ -137,7 +126,7 @@
 }
 
 .s-nav-links li a {
-  color: var(--s-text-light);
+  color: var(--s-text-light); /* Always white */
   text-decoration: none;
   font-weight: var(--s-font-weight-medium);
   font-size: 0.9rem;
@@ -147,10 +136,6 @@
   align-items: center;
   gap: 0.35rem;
   white-space: nowrap;
-}
-
-.s-header.s-scrolled .s-nav-links li a {
-  color: var(--s-text-dark);
 }
 
 .s-nav-links li a.s-active {
@@ -214,16 +199,12 @@
 .s-hamburger {
   background: none;
   border: none;
-  color: var(--s-text-light);
+  color: var(--s-text-light); /* Always white */
   font-size: 1.3rem;
   cursor: pointer;
   transition: var(--s-transition);
   display: none;
   padding: 0.5rem;
-}
-
-.s-header.s-scrolled .s-hamburger {
-  color: var(--s-text-dark);
 }
 
 .s-hamburger:hover {
@@ -309,203 +290,169 @@
   font-size: 1.1rem;
 }
 
-/* Body Padding */
+/* Body Padding - Fixed */
 body {
-  padding-top: 110px;
+  padding-top: 110px; /* Always the same */
 }
 
-/* ============================================
-   LARGE SCREEN FIXES - 1200px and above
-   ============================================ */
+/* ============================================ 
+LARGE SCREEN FIXES - 1200px and above 
+============================================ */
 @media (min-width: 1200px) {
   .s-container-top {
     max-width: 1400px;
     padding: 0 3rem;
   }
-  
   .s-container-nav {
     max-width: 1400px;
     padding: 0 3rem;
     gap: 3rem;
   }
-  
   .s-nav-links {
     gap: 1.75rem;
   }
-  
   .s-nav-links li a {
     font-size: 0.95rem;
   }
-  
   .s-logo-box img {
     height: 65px;
   }
 }
 
-/* ============================================
-   DESKTOP - 992px to 1199px
-   ============================================ */
+/* ============================================ 
+DESKTOP - 992px to 1199px 
+============================================ */
 @media (min-width: 992px) and (max-width: 1199px) {
   .s-container-top {
     padding: 0 1.75rem;
   }
-  
   .s-container-nav {
     padding: 0 1.75rem;
     gap: 1.5rem;
   }
-  
   .s-nav-links {
     gap: 1rem;
   }
-  
   .s-nav-links li a {
     font-size: 0.85rem;
   }
-  
   .s-logo-box img {
     height: 55px;
   }
 }
 
-/* ============================================
-   TABLET - 768px to 991px - Show hamburger
-   ============================================ */
+/* ============================================ 
+TABLET - 768px to 991px - Show hamburger 
+============================================ */
 @media (min-width: 768px) and (max-width: 991px) {
   .s-nav-links {
     display: none;
   }
-  
   .s-hamburger {
     display: block;
   }
-  
   .s-blur-overlay {
     display: block;
   }
-  
   .s-sidebar {
     display: block;
   }
-  
   .s-logo-box img {
     height: 55px;
   }
-  
   body {
     padding-top: 105px;
   }
-  
   .s-container-top {
     padding: 0 1.5rem;
   }
-  
   .s-container-nav {
     padding: 0 1.5rem;
   }
 }
 
-/* ============================================
-   MOBILE - 767px and below
-   ============================================ */
+/* ============================================ 
+MOBILE - 767px and below 
+============================================ */
 @media (max-width: 767px) {
   .s-nav-links {
     display: none;
   }
-  
   .s-hamburger {
     display: block;
   }
-  
   .s-blur-overlay {
     display: block;
   }
-  
   .s-sidebar {
     display: block;
     width: 280px;
   }
-  
   .s-logo-box img {
     height: 50px;
   }
-  
   body {
     padding-top: 95px;
   }
-  
   .s-container-top {
     padding: 0 1rem;
   }
-  
   .s-container-nav {
     padding: 0 1rem;
   }
-  
   .s-social-icons {
     gap: 0.8rem;
   }
-  
   .s-top-links a {
     font-size: 0.75rem;
   }
-  
   .s-sidebar-links {
     padding: 1.5rem;
   }
 }
 
-/* ============================================
-   SMALL MOBILE - 480px and below
-   ============================================ */
+/* ============================================ 
+SMALL MOBILE - 480px and below 
+============================================ */
 @media (max-width: 480px) {
   body {
     padding-top: 85px;
   }
-  
   .s-logo-box img {
     height: 45px;
   }
-  
   .s-sidebar {
     width: 85%;
   }
-  
-  .s-container-top,
+  .s-container-top, 
   .s-container-nav {
     padding: 0 0.75rem;
   }
-  
   .s-top-bar {
     padding: 0.35rem 0;
   }
-  
   .s-social-icons {
     gap: 0.6rem;
   }
-  
   .s-social-icons a {
     font-size: 0.7rem;
   }
 }
 
-/* ============================================
-   LANDSCAPE MODE FIXES
-   ============================================ */
+/* ============================================ 
+LANDSCAPE MODE FIXES 
+============================================ */
 @media (max-height: 500px) and (orientation: landscape) {
   body {
     padding-top: 90px;
   }
-  
   .s-sidebar {
     overflow-y: auto;
   }
-  
   .s-sidebar-links {
     padding: 1rem;
   }
-  
-  .s-sidebar-links li a,
+  .s-sidebar-links li a, 
   .s-mobile-dropdown-btn {
     padding: 0.5rem 0;
   }
@@ -516,7 +463,6 @@ body {
   .s-dropdown-menu {
     display: none;
   }
-  
   .s-nav-links li:hover .s-dropdown-menu {
     display: none;
   }

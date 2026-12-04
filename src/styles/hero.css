@@ -1,35 +1,45 @@
-/* src/styles/hero.css */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* ==========================================
+   HERO SECTION
+   Centered, full-screen slideshow with typewriter
+   highlight text and cross-fading title/desc.
+   All classes are prefixed "hero-" / "hero-"
+   so they don't clash with the rest of the app.
+========================================== */
 
-:root {
-  --font-base: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
-  --gold-accent: #d4af37;
-  --jungle-green: #235835;
-  --muted-green: #e8f5e9;
-  --text-dark: #333333;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.hero-wrapper,
+.hero-wrapper *,
+.hero-wrapper *::before,
+.hero-wrapper *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* ===== Base ===== */
-.hero,
-.hero * {
-  font-family: var(--font-base);
+.hero-wrapper {
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
   line-height: 1.6;
   font-weight: 400;
+  width: 100%;
+  overflow: hidden;
 }
 
-/* ===== Layout ===== */
+/* ===== Hero layout ===== */
 .hero {
   position: relative;
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   align-items: center;
+  justify-content: center;
   overflow: hidden;
-  padding-top: 90px;
-  background-color: white;
+  background-color: #1a1a1a;
 }
 
-.hero-image {
+/* ===== Slides container ===== */
+.hero-slides {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -37,148 +47,237 @@
   z-index: 1;
 }
 
-.image-overlay {
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-slide-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    0deg,
-    rgba(248, 249, 246, 0.9) 0%,
-    transparent 50%
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(0, 0, 0, 0.45) 100%
   );
 }
 
+/* ===== Content ===== */
 .hero-content {
   position: relative;
   z-index: 10;
   width: 100%;
-  padding: 6rem 0;
-}
-
-.container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem);
   text-align: center;
 }
 
-/* ===== Text ===== */
-.main-title {
-  font-size: clamp(2.5rem, 6vw, 4rem);
+/* ===== Title ===== */
+.hero-main-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
   font-weight: 800;
-  line-height: 1.1;
-  margin: 4rem 0 1rem;
-  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  transition: opacity 0.5s ease;
 }
 
-.highlight-text {
+/* ===== Highlight (typed) ===== */
+.hero-highlight-container {
+  margin: 0.5rem 0 1rem;
+  min-height: clamp(2.5rem, 4vw, 3rem);
+}
+
+.hero-highlight-text {
   display: inline-block;
-  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
   font-weight: 700;
-  color: #fff;
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  color: #d4af37;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
   position: relative;
-  margin: 0.5rem 0;
-  min-height: 2.5rem;
+  padding-bottom: 0.5rem;
 }
 
-.highlight-text::after {
+.hero-highlight-text::after {
   content: '';
   position: absolute;
-  bottom: -5px;
+  bottom: 0;
   left: 0;
   width: 100%;
   height: 3px;
-  background: var(--gold-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: highlightUnderline 1s ease-out 0.8s forwards;
+  background: #d4af37;
+  border-radius: 2px;
 }
 
-@keyframes highlightUnderline {
-  to { transform: scaleX(1); }
-}
-
-.typing-cursor {
+.hero-typing-cursor {
   margin-left: 2px;
   opacity: 0;
-  animation: blink 0.7s infinite;
+  animation: hero-blink 0.7s infinite;
+  color: #d4af37;
 }
 
-.typing-cursor.visible { opacity: 1; }
+.hero-typing-cursor.visible {
+  opacity: 1;
+}
 
-@keyframes blink {
+@keyframes hero-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
 
-.description {
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  color: rgba(255, 255, 255, 0.85);
-  margin: 1.5rem 0;
+/* ===== Description ===== */
+.hero-description {
+  font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.9);
+  margin: 1.5rem auto 0;
+  max-width: 650px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.5s ease;
+}
+
+.hero-description strong {
+  color: #d4af37;
+  font-weight: 600;
 }
 
 /* ===== Buttons ===== */
-.h-hero-cta {
+.hero-cta {
   display: flex;
-  gap: 1.2rem;
+  gap: 1rem;
   flex-wrap: wrap;
   justify-content: center;
-  margin-top: 1rem;
+  margin-top: 2.5rem;
 }
 
-.btn-primary {
+.hero-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   padding: 0.9rem 2rem;
   border-radius: 50px;
   font-weight: 600;
+  font-size: 0.95rem;
   text-decoration: none;
-  background: var(--gold-accent);
-  color: var(--jungle-green);
+  background: #d4af37;
+  color: #235835;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
 }
 
-.btn-primary:hover {
-  background: var(--jungle-green);
-  color: #fff;
+.hero-btn:hover {
+  background: #ffffff;
+  color: #235835;
   transform: translateY(-3px);
-  box-shadow: 0 8px 15px rgba(212, 175, 55, 0.3);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 992px) {
-  .hero { padding-bottom: 4rem; }
-  .hero-content { padding: 4rem 0; }
+.hero-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
 }
 
+.hero-btn svg {
+  flex-shrink: 0;
+}
+
+/* ===== Responsive — same layout, just smaller ===== */
 @media (max-width: 768px) {
   .hero {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .hero-content {
+    padding: 2rem 1rem;
+  }
+
+  .hero-main-title {
+    font-size: clamp(1.75rem, 8vw, 2.5rem);
+  }
+
+  .hero-highlight-text {
+    font-size: clamp(1.25rem, 5vw, 1.8rem);
+  }
+
+  .hero-description {
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
+  }
+
+  .hero-cta {
     flex-direction: column;
-    margin-top: -100px;
+    align-items: center;
+    gap: 0.75rem;
   }
 
-  .hero-image {
-    position: relative;
+  .hero-btn {
     width: 100%;
-    height: 300px;
-    order: -1;
-  }
-
-  .hero-content { padding: 3rem 1.5rem; }
-  .main-title { font-size: 2rem; }
-}
-
-@media (max-width: 576px) {
-  .btn-primary {
-    padding: 0.8rem 1.5rem;
+    max-width: 320px;
+    justify-content: center;
+    padding: 0.85rem 1.5rem;
     font-size: 0.9rem;
   }
-  .highlight-text { font-size: 1.6rem; }
 }
+
 @media (max-width: 400px) {
-  .hero-image { height: 200px; }
-  .main-title { font-size: 1.8rem; }
+  .hero-main-title {
+    font-size: 1.6rem;
+  }
+
+  .hero-highlight-text {
+    font-size: 1.2rem;
+  }
+
+  .hero-description {
+    font-size: 0.85rem;
+  }
+
+  .hero-btn {
+    padding: 0.8rem 1.25rem;
+    font-size: 0.85rem;
+  }
 }
-/* src/styles/navbar.css */
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: opacity 0.4s ease;
+  }
+
+  .hero-main-title,
+  .hero-description {
+    transition: opacity 0.2s ease;
+  }
+
+  .hero-typing-cursor {
+    animation: none;
+  }
+
+  .hero-btn {
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .hero-btn:hover {
+    transform: none;
+  }
+}
