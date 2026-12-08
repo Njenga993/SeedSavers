@@ -42,13 +42,6 @@ const COHORTS_2027: Cohort[] = [
     location: 'Seed Savers Network Training Center, Gilgil, Kenya'
   },
   {
-    key: 'june',
-    month: 'June 2027',
-    mode: 'Virtual',
-    dates: '7th - 11th June 2027',
-    location: 'Online (virtual)'
-  },
-  {
     key: 'september',
     month: 'September 2027',
     mode: 'Physical',
@@ -250,7 +243,7 @@ const SeedSchool = () => {
                         Physical cohorts (April and September), about two weeks of training, cover
                         meals, accommodation, excursion, tuition, conference cost and training materials
                       </li>
-                      <li>The June cohort is held online, at the same fee of USD 1,000</li>
+                      
                       <li>Pay securely by card (Visa, Mastercard or Amex) or by M-Pesa (KES 130,000)</li>
                     </ul>
                   </div>

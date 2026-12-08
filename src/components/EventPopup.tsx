@@ -17,7 +17,6 @@ const LEARN_MORE_URL = "https://seedsaverskenya.org/seedschool";
 
 const COHORTS = [
   { key: "april", label: "April (Physical)", dates: "19th – 30th April 2027", virtual: false },
-  { key: "june", label: "June (Virtual)", dates: "7th – 11th June 2027", virtual: true },
   { key: "september", label: "September (Physical)", dates: "20th Sep – 1st Oct 2027", virtual: false },
 ];
 
