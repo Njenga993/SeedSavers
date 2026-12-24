@@ -1,0 +1,67 @@
+name: Build and deploy
+
+# Pull requests:    build only, to catch errors before merging.
+# Push to main:     build, then upload to DirectAdmin - but only once the
+#                   repository variable DEPLOY_ENABLED is set to true.
+# "Run workflow":   manual run. Dry run is ticked by default and changes nothing.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run (list the changes, upload nothing)
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+# Never run two uploads at the same time
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          include-hidden-files: true # keeps .htaccess
+          retention-days: 7
+
+  deploy:
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - name: Upload to DirectAdmin
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist/
+          # The FTP account opens directly in public_html
+          server-dir: ./
+          timeout: 120000
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
