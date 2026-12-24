@@ -1,19 +1,23 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import App from './App';
 import './index.css';
-import { PayPalScriptProvider } from "@paypal/react-paypal-js";
+import App from './App';
+
+// After a new version is uploaded, tabs still open on the old version ask for
+// files that no longer exist. Reload once to pick up the new version.
+window.addEventListener('vite:preloadError', (event) => {
+  try {
+    if (sessionStorage.getItem('ssn-reloaded')) return;
+    sessionStorage.setItem('ssn-reloaded', '1');
+    event.preventDefault();
+    window.location.reload();
+  } catch {
+    /* storage blocked: the page shows its own error message instead */
+  }
+});
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <PayPalScriptProvider
-      options={{
-        clientId: "AXAfJ5eLBnG2XzGkPGUkTUzuleVl2pu2MSxEX8QMqraXwj-bP1ZfUd5g21YawBT3-e8yGGwQIx_5-BLH",
-        currency: "USD",
-        intent: "capture", // optional, for clarity
-      }}
-    >
-      <App />
-    </PayPalScriptProvider>
+    <App />
   </React.StrictMode>
 );

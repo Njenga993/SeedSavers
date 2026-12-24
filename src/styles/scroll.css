@@ -1,20 +1,16 @@
 .scroll-to-top {
   position: fixed;
-  bottom: 20px;
   right: 20px;
-  background: #0f5132; /* jungle green */
-  color: white;
-  border: none;
-  border-radius: 60%;
-  padding: 12px;
-  font-size: 20px;
-  cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
-  transition: opacity 0.3s ease, transform 0.2s ease;
-  z-index: 1000;
+  bottom: 20px;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: #17331f;
+  background: #d4af37;
+  border: 0;
+  border-radius: 4px;
 }
-
-.scroll-to-top:hover {
-  background: #145c39;
-  transform: scale(1.1);
-}
+.scroll-to-top:hover { background: #e3c154; }

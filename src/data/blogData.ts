@@ -1,12 +1,13 @@
 // src/data/blogData.ts
 
-import SpectacularImage from '../assets/Spectacular.webp';
-import Spectacular from '../assets/Makokha.webp';
-import Image from '../assets/vihiga leafy.webp';
-import Access from '../assets/seedaccess.webp';
-import Journalist from '../assets/journalists.webp';
-import Bio from '../assets/Bio-pesticides.webp';
-import SpectacularImagecourt from '../assets/DSC_3236.webp';
+import seeds from '../assets/opt/seeds-1000.webp';
+import makokha from '../assets/opt/makokha.webp';
+import produce from '../assets/opt/produce.webp';
+import machakos from '../assets/opt/machakos.webp';
+import journalists from '../assets/opt/journalists.webp';
+import bio from '../assets/opt/bio.webp';
+import march from '../assets/opt/march.webp';
+import court from '../assets/case.webp';
 
 /* =========================
    CTA TYPE (NEW – SAFE ADD)
@@ -54,7 +55,7 @@ export const blogPosts: BlogPost[] = [
     date: '2025',
     readTime: '≈12 min read',
     tags: ['Seed Sovereignty', 'Agriculture', 'Food Security', 'Biodiversity'],
-    image: SpectacularImagecourt,
+    image: march,
     slug: 'endorse-our-position-paper-eac-seed-bill',
     content: `
 The East African Legislative Assembly (EALA) is in the process of developing the East African Community (EAC) Seed and Plant Varieties Bill, 2025. This legislation has significant implications for farmers, seed systems, and agricultural biodiversity across the EAC region. We urge stakeholders to review our position paper and endorse our call for critical amendments to ensure the bill supports farmers’ rights, seed diversity, and sustainable agriculture.
@@ -99,23 +100,23 @@ We call on policymakers, civil society organizations, farmers’ groups, and oth
 
    {
   id: '2',
-  title: 'The Seeds of Freedom: Kenya s Landmark Win for Agricultural Sovereignty  Africa Farming Journal',
+  title: 'The Seeds of Freedom: Kenya’s Landmark Win for Agricultural Sovereignty',
   excerpt:
     'On 27 November 2025, Kenya’s High Court ruled that farmers have the constitutional right to save, share and exchange indigenous seeds — striking down parts of the Seed and Plant Varieties Act that criminalized traditional seed-saving practices. This decision is hailed as a landmark victory for seed sovereignty, agrobiodiversity, and the rights of smallholder farmers to preserve indigenous seed systems and cultural heritage.',
   author: 'Africa Farming Journal',
   date: '27 November 2025',
   readTime: '≈5 min read',
   tags: ['Seed Sovereignty', 'Agriculture', 'Food Security', 'Biodiversity'],
-  image: SpectacularImagecourt,
+  image: court,
   slug: 'seeds-of-freedom-kenya-agricultural-sovereignty',
   content: `
-On 27 November 2025, the High Court of Kenya delivered a historic ruling affirming that farmers have the right to save and share their indigenous seeds. The court struck down punitive provisions of the Seed and Plant Varieties Act (CAP 326) that criminalized seed-saving, sharing, and exchange — offences previously punishable by up to two years in prison or a fine of KSh 1,000,000. :contentReference[oaicite:3]{index=3}
+On 27 November 2025, the High Court of Kenya delivered a historic ruling affirming that farmers have the right to save and share their indigenous seeds. The court struck down punitive provisions of the Seed and Plant Varieties Act (CAP 326) that criminalized seed-saving, sharing, and exchange — offences previously punishable by up to two years in prison or a fine of KSh 1,000,000.
 
-This legislation threatened to undermine traditional seed systems, erode cultural heritage, and marginalize smallholder farmers who depend on farmer-managed seed systems for food security and biodiversity. :contentReference[oaicite:4]{index=4} The ruling, therefore, is not just a legal win — it represents a reaffirmation of Kenya’s agricultural sovereignty and a triumph for communities preserving indigenous seed varieties. :contentReference[oaicite:5]{index=5}
+This legislation threatened to undermine traditional seed systems, erode cultural heritage, and marginalize smallholder farmers who depend on farmer-managed seed systems for food security and biodiversity. The ruling, therefore, is not just a legal win — it represents a reaffirmation of Kenya’s agricultural sovereignty and a triumph for communities preserving indigenous seed varieties.
 
-With this decision, farmers are now free to conserve, exchange, and share indigenous seeds without fear of prosecution. The verdict reinforces the value of indigenous seed systems in climate-resilient agriculture, food security, and long-term sustainability by safeguarding agrobiodiversity and cultural heritage. :contentReference[oaicite:6]{index=6}
+With this decision, farmers are now free to conserve, exchange, and share indigenous seeds without fear of prosecution. The verdict reinforces the value of indigenous seed systems in climate-resilient agriculture, food security, and long-term sustainability by safeguarding agrobiodiversity and cultural heritage.
 
-This outcome also sends a powerful signal against the push by large commercial seed companies to monopolize the seed supply, and restores agency to farmers to decide what they plant and preserve on their lands. :contentReference[oaicite:7]{index=7}
+This outcome also sends a powerful signal against the push by large commercial seed companies to monopolize the seed supply, and restores agency to farmers to decide what they plant and preserve on their lands.
   `,
 },
   {
@@ -127,7 +128,7 @@ This outcome also sends a powerful signal against the push by large commercial s
     date: "15 June 2023",
     readTime: "8 min read",
     tags: ["Conservation", "Research", "Indigenous Knowledge"],
-    image: SpectacularImage,
+    image: seeds,
     slug: "empowering-communities-traditional-vegetables-vihiga",
     content: `
 In the heart of Vihiga County, a powerful agricultural transformation is unfolding. Thanks to the collaborative efforts of the Seed Savers Network, Bioversity International & CIAT, FAO and ITGPRFA, local farmers are now reaping the benefits of capacity-building initiatives focused on sustainable production of traditional leafy vegetables. These efforts, carried out through the Vihiga Community-Based Organization (CBO), are now bearing impressive fruit—both literally and figuratively.
@@ -172,7 +173,7 @@ As the movement grows, so too does the hope that other communities will follow i
     date: "28 May 2025",
     readTime: "5 min read",
     tags: ["Community", "Empowerment", "Media"],
-    image: Journalist,
+    image: journalists,
     slug: "journalists-critical-role-safeguarding-food-systems",
     content: `
 Agriculture, environment and climate journalists have been urged to take a keen interest in Kenya's agriculture policies by factually reporting on its effects on the country's food system.
@@ -214,7 +215,7 @@ The journalists were challenged to keep track of the seed litigation progress an
     date: "22 May 2023",
     readTime: "6 min read",
     tags: ["Pesticides", "Health", "Policy"],
-    image: Bio,
+    image: bio,
     slug: "farmers-hail-ban-hazardous-pesticides",
     content: `
 Biodiversity experts and sustainable agriculture proponents have commended the government's prohibition on the import and use of over 50 pesticide brands, citing its potential to safeguard public health and ecological integrity.
@@ -246,7 +247,7 @@ At Seed Savers Network, we train farmers to make their own organic herbicides an
     date: "10 May 2023",
     readTime: "7 min read",
     tags: ["Nutrition", "Research", "Traditional Vegetables"],
-    image: Image,
+    image: produce,
     slug: "characterization-traditional-leafy-vegetables-vihiga",
     content: `
 Leafy green vegetables dot the display tables as small holder farmers mill around the Traditional Vegetable Fair in Emaloba, Vihiga County. Scientifically, the vegetables on display are known as African Nightshade, Jute Mallow, Amaranth, Cowpea, Spider Plant, Crotolaria and Ethiopian Kale but locally to farmers here, these vegetables are easily identified as Kunde, Managu, Sageti, Terere, Nderema, Kanzira and Mrenda.
@@ -274,7 +275,7 @@ For Seed Savers Network Kenya, having the farmers participate in the characteriz
     date: "28 April 2023",
     readTime: "4 min read",
     tags: ["Women Empowerment", "Entrepreneurship", "Value Addition"],
-    image: Spectacular,
+    image: makokha,
     slug: "concepter-makokha-rise-agro-entrepreneurship",
     content: `
 In Musoli village, Luanda Sub-county, Vihiga County, Kenya, Concepter Makokha is a happy and determined woman. As a single mother of 3 children, she faced immense financial struggles after the passing of her husband. However, in October 2024, her life took a significant turning point when she participated in a one-week intensive training organized by Seed Savers Network in partnership with the Alliance of Bioversity International & CIAT at the KIRDI Kisumu Branch.
@@ -299,7 +300,7 @@ Concepter's story highlights the impact of empowering women in agriculture throu
     date: "15 April 2023",
     readTime: "5 min read",
     tags: ["Farmers Rights", "Policy", "Seed Access"],
-    image: Access,
+    image: machakos,
     slug: "advancing-farmers-rights-seed-access",
     content: `
 Kenya has made a significant leap in advancing farmers' rights with the introduction of the Seeds and Plant Varieties (Conservation, Access, and Benefit Sharing of Plant Genetic Resources for Food and Agriculture) Regulations, 2024. These regulations, which align with the International Treaty on Plant Genetic Resources for Food and Agriculture (ITPGRFA), provide a strong framework for conserving agrobiodiversity and promoting equitable seed access.

@@ -1,66 +1,167 @@
+/* Base styles and the shared design system (everything starting with sn-) */
+
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin-ext-wght-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('./assets/fonts/schibsted-grotesk-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --sn-font: 'Schibsted Grotesk', 'Segoe UI', Arial, sans-serif;
+  --sn-green: #235835;      /* brand green */
+  --sn-forest: #17331f;     /* brand green, deepened */
+  --sn-gold: #d4af37;       /* brand gold */
+  --sn-gold-hover: #e3c154;
+  --sn-ink: #18211b;
+  --sn-soft: #536056;
+  --sn-line: #d5dcd3;
+  --sn-tint: #edf2ea;
+  --sn-on-forest: #d3dfd3;
+
+  color-scheme: light;
+  font-family: var(--sn-font);
   line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color: var(--sn-ink);
+  background: #fff;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+.sn-locked,
+.sn-locked body {
+  overflow: hidden;
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
+/* ---------- Shared pieces ---------- */
+.sn {
+  font-family: var(--sn-font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--sn-ink);
+}
+.sn :where(a) { color: inherit; font-weight: inherit; text-decoration: none; }
+.sn :where(ul, ol) { list-style: none; }
+.sn :where(img) { display: block; max-width: 100%; height: auto; }
+.sn :where(address) { font-style: normal; }
+.sn :where(button) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
   cursor: pointer;
-  transition: border-color 0.25s;
 }
-button:hover {
-  border-color: #646cff;
+.sn :where(h1, h2, h3) {
+  font-family: var(--sn-font);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+.sn :where(h2) { font-size: clamp(1.9rem, 1.35rem + 2vw, 3rem); }
+.sn :where(h3) { font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.01em; }
+.sn :where(a, button, input, summary):focus-visible {
+  outline: 3px solid var(--sn-gold);
+  outline-offset: 3px;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+.sn-wrap {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+.sn-section { padding-block: clamp(4rem, 8vw, 7.5rem); }
+
+.sn-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.sn-btn,
+.sn button.sn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0.6rem 1.5rem;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+}
+.sn .sn-btn-gold { background: var(--sn-gold); color: var(--sn-ink); }
+.sn .sn-btn-gold:hover { background: var(--sn-gold-hover); color: var(--sn-ink); }
+.sn .sn-btn-dark { background: var(--sn-forest); color: #fff; }
+.sn .sn-btn-dark:hover { background: var(--sn-green); color: #fff; }
+.sn .sn-btn-line { border-color: currentColor; }
+.sn .sn-btn-line:hover { background: #fff; border-color: #fff; color: var(--sn-forest); }
+.sn-btn:disabled { opacity: 0.7; cursor: default; }
+
+.sn .sn-link {
+  font-weight: 600;
+  color: var(--sn-green);
+  text-decoration: underline;
+  text-decoration-color: var(--sn-gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.sn .sn-link:hover { text-decoration-color: currentColor; }
+
+.sn-social { display: flex; gap: 0.25rem; }
+.sn-social a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  transition: color 0.18s;
+}
+.sn-social a:hover { color: var(--sn-gold); }
+
+.sn-skip {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: #fff;
+  color: var(--sn-ink);
+}
+.sn-skip:focus { top: 1rem; }
+
+.sn-page-wait { min-height: 90vh; }
+#main:focus { outline: none; }
+
+/* ---------- Used on several pages ---------- */
+.sn-stats { display: grid; grid-auto-flow: column; justify-content: space-between; gap: 2rem; margin-top: clamp(3rem, 6vw, 5.5rem); padding-top: 2rem; border-top: 4px solid var(--sn-gold); }
+.sn-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; max-width: 11.5rem; }
+.sn-stats dd { font-size: clamp(2.4rem, 1.4rem + 2.6vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: var(--sn-green); }
+.sn-stats dt { margin-top: 0.7rem; line-height: 1.35; color: var(--sn-soft); }
+.sn-tint { background: var(--sn-tint); }
+.sn-map { background: var(--sn-tint); }
+.sn-map iframe { display: block; width: 100%; height: clamp(340px, 42vw, 540px); border: 0; }
+@media (max-width: 899px) { .sn-stats { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

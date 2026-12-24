@@ -1,268 +1,146 @@
-import { useParams, Link } from "react-router-dom";
-import { blogPosts } from "../data/blogData";
-import {
-  FaArrowLeft,
-  FaCalendarAlt,
-  FaUser,
-  FaTag,
-  FaShareAlt,
-  FaBookmark,
-  FaFacebookF,
-  FaTwitter,
-  FaLinkedin,
-} from "react-icons/fa";
-import "../styles/BlogDetails.css";
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import SEO from '../components/SEO';
+import { blogPosts } from '../data/blogData';
+import '../styles/page.css';
 
-export default function BlogDetails() {
+// Turns the plain text in blogData into headings, numbered lists and paragraphs
+const Block = ({ text }: { text: string }) => {
+  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+  const numbered = lines.filter((l) => /^\d+\.\s/.test(l));
+  if (numbered.length > 1) {
+    const intro = lines.filter((l) => !/^\d+\.\s/.test(l)).join(' ');
+    return (
+      <>
+        {intro && <p>{intro}</p>}
+        <ol>
+          {numbered.map((l) => (
+            <li key={l}>{l.replace(/^\d+\.\s*/, '')}</li>
+          ))}
+        </ol>
+      </>
+    );
+  }
+  const line = lines.join(' ');
+  if (line.length < 80 && !/[.!?”"’:]$/.test(line)) return <h2>{line}</h2>;
+  return <p>{line}</p>;
+};
+
+const BlogDetail = () => {
   const { slug } = useParams();
   const post = blogPosts.find((p) => p.slug === slug);
-
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator
-        .share({
-          title: post?.title,
-          text: post?.excerpt,
-          url: window.location.href,
-        })
-        .catch((error) => {
-          console.log("Error sharing:", error);
-        });
-    } else {
-      navigator.clipboard
-        .writeText(window.location.href)
-        .then(() => {
-          alert("Link copied to clipboard!");
-        })
-        .catch(() => {
-          // Fallback for older browsers
-          const tempInput = document.createElement("input");
-          tempInput.value = window.location.href;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand("copy");
-          document.body.removeChild(tempInput);
-          alert("Link copied to clipboard!");
-        });
-    }
-  };
-
-  const handleSave = () => {
-    // Get existing saved posts or initialize empty array
-    const savedPosts = JSON.parse(localStorage.getItem("savedPosts") || "[]");
-
-    // Check if post is already saved
-    const isAlreadySaved = savedPosts.some(
-      (saved: any) => saved.slug === post?.slug,
-    );
-
-    if (isAlreadySaved) {
-      // Remove from saved
-      const updatedSaved = savedPosts.filter(
-        (saved: any) => saved.slug !== post?.slug,
-      );
-      localStorage.setItem("savedPosts", JSON.stringify(updatedSaved));
-      alert("Article removed from your reading list!");
-    } else {
-      // Add to saved
-      savedPosts.push({
-        slug: post?.slug,
-        title: post?.title,
-        excerpt: post?.excerpt,
-        date: post?.date,
-        savedAt: new Date().toISOString(),
-      });
-      localStorage.setItem("savedPosts", JSON.stringify(savedPosts));
-      alert("Article saved to your reading list!");
-    }
-  };
-
-  const handleSocialShare = (platform: string) => {
-    const url = encodeURIComponent(window.location.href);
-    const title = encodeURIComponent(post?.title || "");
-
-    let shareUrl = "";
-
-    switch (platform) {
-      case "twitter":
-        shareUrl = `https://twitter.com/intent/tweet?url=${url}&text=${title}`;
-        break;
-      case "facebook":
-        shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
-        break;
-      case "linkedin":
-        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${url}`;
-        break;
-    }
-
-    if (shareUrl) {
-      window.open(shareUrl, "_blank", "noopener,noreferrer");
-    }
-  };
+  const [copied, setCopied] = useState(false);
 
   if (!post) {
     return (
-      <div className="bd-container">
-        <div className="bd-not-found">
-          <h2>Article Not Found</h2>
-          <p>
-            The article you're looking for doesn't exist or may have been moved.
-          </p>
-          <Link to="/blog" className="bd-back-link">
-            <FaArrowLeft /> Back to Blog
-          </Link>
-        </div>
+      <div className="sn sn-wrap sn-section sn-page-wait">
+        <h1>Article not found</h1>
+        <p style={{ margin: '1rem 0 2rem' }}>This article may have been moved or removed.</p>
+        <Link className="sn-btn sn-btn-dark" to="/blog">
+          See all articles
+        </Link>
       </div>
     );
   }
 
+  const pageUrl = `https://seedsaverskenya.org/blog/${post.slug}`;
+  const url = encodeURIComponent(pageUrl);
+  const title = encodeURIComponent(post.title);
+  const more = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      window.prompt('Copy this link', pageUrl);
+    }
+  };
+
   return (
-    <div className="bd-container">
-      {/* Hero Section */}
-      <div className="bd-hero">
-        <div className="bd-breadcrumb">
-          <Link to="/blog">Blog</Link> / {post.category ?? "General"}
-        </div>
-        <h1 className="bd-title">{post.title}</h1>
-        <p className="bd-excerpt">{post.excerpt}</p>
+    <div className="sn">
+      <SEO title={`${post.title} | Seed Savers Network Kenya`} description={post.excerpt} url={pageUrl} image="https://seedsaverskenya.org/og-image.jpg" keywords={post.tags} />
 
-        <div className="bd-meta">
-          <div className="bd-author-info">
-            <div className="bd-author-avatar">
-              {post.author ? post.author.charAt(0).toUpperCase() : "A"}
+      <article className="sn-wrap">
+        <header className="sn-article-head">
+          <Link className="sn-link" to="/blog">
+            Seed Knowledge Hub
+          </Link>
+          <h1>{post.title}</h1>
+          <p className="sn-date">{[post.author, post.date, post.readTime].filter(Boolean).join(', ')}</p>
+        </header>
+
+        <figure className="sn-article-photo">
+          <img src={post.image} alt="" fetchPriority="high" />
+          {post.imageCaption && <figcaption className="sn-date">{post.imageCaption}</figcaption>}
+        </figure>
+
+        <div className="sn-article">
+          {post.content
+            .trim()
+            .split(/\n\s*\n/)
+            .map((text, i) => (
+              <Block key={i} text={text} />
+            ))}
+
+          {post.ctas && (
+            <div className="sn-actions" style={{ marginTop: '2rem' }}>
+              {post.ctas.map((c) => (
+                <a
+                  key={c.href}
+                  className={`sn-btn ${c.variant === 'secondary' ? 'sn-btn-line' : 'sn-btn-dark'}`}
+                  href={c.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {c.label}
+                </a>
+              ))}
             </div>
-            <span>
-              <FaUser /> {post.author || "Anonymous"}
-            </span>
-          </div>
-          <span>
-            <FaCalendarAlt /> {post.date}
-          </span>
-          <span>
-            <FaUser /> {post.readTime}
-          </span>
+          )}
+
+          <footer className="sn-article-end">
+            <strong>Share this article</strong>
+            <div className="sn-share">
+              <a className="sn-link" href={`https://wa.me/?text=${title}%20${url}`} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              <a className="sn-link" href={`https://www.facebook.com/sharer/sharer.php?u=${url}`} target="_blank" rel="noopener noreferrer">
+                Facebook
+              </a>
+              <a className="sn-link" href={`https://twitter.com/intent/tweet?url=${url}&text=${title}`} target="_blank" rel="noopener noreferrer">
+                X
+              </a>
+              <a className="sn-link" href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+              <button type="button" className="sn-link" onClick={copyLink}>
+                {copied ? 'Copied' : 'Copy link'}
+              </button>
+            </div>
+          </footer>
         </div>
-
-        <div className="bd-action-buttons">
-          <button className="bd-share-button" onClick={handleShare}>
-            <FaShareAlt /> Share
-          </button>
-          <button className="bd-save-button" onClick={handleSave}>
-            <FaBookmark /> Save
-          </button>
-        </div>
-      </div>
-
-      {/* Featured Image */}
-      <div className="bd-image-container">
-        <img src={post.image} alt={post.title} className="bd-featured-image" />
-        {post.imageCaption && (
-          <p className="bd-image-caption">{post.imageCaption}</p>
-        )}
-      </div>
-
-      {/* Quote (if present) */}
-      {post.quote && (
-        <div className="bd-quote-container">
-          <blockquote className="bd-quote">"{post.quote}"</blockquote>
-        </div>
-      )}
-
-      {/* Content */}
-      <article className="bd-content">
-        {post.content.split("\n\n").map((paragraph, index) => (
-          <p
-            key={index}
-            className={index % 3 === 0 ? "bd-highlight-paragraph" : ""}
-          >
-            {paragraph.trim()}
-          </p>
-        ))}
-
-        {post.quote && (
-          <blockquote className="bd-quote">"{post.quote}"</blockquote>
-        )}
       </article>
 
-      {/* ================= CTA BUTTONS ================= */}
-      {post.ctas && post.ctas.length > 0 && (
-        <div className="ne-featured-cta-wrapper blog-detail-cta">
-          {post.ctas.map((cta, index) => (
-            <a
-              key={index}
-              href={cta.href}
-              target={cta.target ?? "_blank"}
-              rel="noopener noreferrer"
-              className={`ne-featured-cta-btn ${
-                cta.variant === "secondary"
-                  ? "ne-featured-cta-btn--secondary"
-                  : "ne-featured-cta-btn--primary"
-              }`}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {cta.label}
-            </a>
-          ))}
-        </div>
-      )}
-
-      {/* Tags and Social Sharing */}
-      <div className="bd-footer">
-        <div className="bd-tags">
-          <h3>Topics:</h3>
-          <div className="bd-tags-container">
-            {post.tags.map((tag, i) => (
-              <span key={i} className="bd-tag">
-                <FaTag /> {tag}
-              </span>
+      <section className="sn-tint" aria-labelledby="more-title" style={{ marginTop: 'clamp(4rem, 8vw, 7rem)' }}>
+        <div className="sn-section sn-wrap">
+          <h2 id="more-title" style={{ marginBottom: '2.5rem' }}>
+            Keep reading
+          </h2>
+          <div className="sn-posts">
+            {more.map((p) => (
+              <Link key={p.id} to={`/blog/${p.slug}`}>
+                <img src={p.image} alt="" width="600" height="400" loading="lazy" />
+                <h3>{p.title}</h3>
+                <p className="sn-date">{p.date}</p>
+              </Link>
             ))}
           </div>
         </div>
-
-        <div className="bd-social-sharing">
-          <h3>Share this article:</h3>
-          <div className="bd-social-buttons">
-            <button
-              className="bd-twitter"
-              onClick={() => handleSocialShare("twitter")}
-            >
-              <FaTwitter /> Twitter
-            </button>
-            <button
-              className="bd-facebook"
-              onClick={() => handleSocialShare("facebook")}
-            >
-              <FaFacebookF /> Facebook
-            </button>
-            <button
-              className="bd-linkedin"
-              onClick={() => handleSocialShare("linkedin")}
-            >
-              <FaLinkedin /> LinkedIn
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Back Link */}
-      <div className="bd-back-button">
-        <Link to="/blog">
-          <FaArrowLeft /> Back to Blog
-        </Link>
-      </div>
-
-      {/* Newsletter CTA */}
-      <div className="bd-newsletter-cta">
-        <h3>Enjoyed this article?</h3>
-        <p>Subscribe to our newsletter for more content like this</p>
-        <form
-          className="bd-subscribe-form"
-          onSubmit={(e) => e.preventDefault()}
-        >
-          <input type="email" placeholder="Your email address" />
-          <button type="submit">Subscribe</button>
-        </form>
-      </div>
+      </section>
     </div>
   );
-}
+};
+
+export default BlogDetail;

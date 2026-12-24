@@ -1,88 +1,36 @@
-import { useRef } from 'react';
-import '../styles/whoWeAre.css';
-import { Link } from 'react-router-dom';
-import { FaArrowRight } from 'react-icons/fa';
-
-// Replace with your actual image path
-import teamPhoto from '../assets/about_us.webp';
-
-const stats = [
-  { label: 'Farmers in Network', value: 96.5, suffix: 'K+' },
-  { label: 'Documented Local Crop Varieties', value: 188 },
-  { label: 'Seedbanks', value: 121, suffix: '+' },
-  { label: 'Documented Lost Crop Varieties', value: 89 },
-  { label: 'Kitchen Gardens', value: 7, suffix: 'K+' }
+const STATS = [
+  { value: '121+', label: 'Community seed banks' },
+  { value: '96.5K+', label: 'Farmers in the network' },
+  { value: '188', label: 'Local crop varieties documented' },
+  { value: '89', label: 'Lost crop varieties documented' },
+  { value: '7K+', label: 'Kitchen gardens' },
 ];
 
-const WhoWeAre = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
-  const ctaRef = useRef<HTMLAnchorElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
-  const statsRef = useRef<HTMLDivElement>(null);
-
-  return (
-    <section ref={sectionRef} className="who-section">
-      <h2 className="section-title">Who We Are</h2>
-      
-      <div className="content-container">
-        <div ref={textRef} className="text-content">
-          <p className="intro-text">
-            We believe that access to a wide variety of seeds is crucial for enhancing food sovereignty, resilience, and sustainability in agriculture. Our goal is to empower farmers by providing them with the resources and knowledge needed to cultivate diverse crops, thereby preserving biodiversity and adapting to changing climate conditions.
-          </p>
-        </div>
-        
-        <div ref={imageRef} className="image-content">
-          <img src={teamPhoto} alt="Our team working with farmers" className="team-photo" />
-          <div className="image-overlay"></div>
-        </div>
+const WhoWeAre = () => (
+  <section className="sn-section sn-wrap" aria-labelledby="who-title">
+    <div className="sn-who">
+      <h2 id="who-title">Who we are</h2>
+      <div>
+        <p className="sn-lead">
+          We conserve agrobiodiversity by strengthening communities’ seed systems, so farmers have better access to seed
+          and more say over their food.
+        </p>
+        <p>
+          Access to a wide variety of seeds makes farming more resilient and more sustainable. We give farmers the
+          resources and knowledge to grow diverse crops, protect biodiversity and adapt to changing climate conditions.
+        </p>
       </div>
-
-      <Link ref={ctaRef} to="/about" className="btn-primary cta-button">
-        Read More <FaArrowRight />
-      </Link>
-
-      <div ref={cardsRef} className="card-container">
-        <div className="w-info-card">
-          <div className="card-icon"></div>
-          <h2>Our Mission</h2>
-          <p>We are on a mission to conserve agrobiodiversity by strengthening communities' seed systems for improved seed access and enhanced food sovereignty.</p>
-        </div>
-        <div className="w-info-card">
-          <div className="w-card-icon"></div>
-          <h2>Our Vision</h2>
-          <p>To be a leading agent in promoting diverse seed access to farming communities.</p>
-        </div>
-      </div>
-
-      <div ref={statsRef} className="who-stats-grid">
-        {stats.map((stat, idx) => (
-          <StatCard 
-            key={idx} 
-            {...stat} 
-          />
-        ))}
-      </div>
-    </section>
-  );
-};
-
-const StatCard = ({
-  value,
-  label,
-  suffix = '',
-}: {
-  value: number;
-  label: string;
-  suffix?: string;
-}) => {
-  return (
-    <div className="stat-card">
-      <div className="stat-number">{value.toLocaleString()}<span>{suffix}</span></div>
-      <div className="stat-label">{label}</div>
     </div>
-  );
-};
+
+    <dl className="sn-stats">
+      {STATS.map((s) => (
+        <div key={s.label}>
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+);
 
 export default WhoWeAre;

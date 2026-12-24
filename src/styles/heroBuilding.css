@@ -1,0 +1,13 @@
+.sn-hb { position: relative; background: var(--sn-forest); overflow: hidden; }
+.sn .sn-hb img { width: 100%; height: clamp(440px, calc(100svh - 250px), 860px); object-fit: cover; object-position: 50% 75%; }
+/* Solid block that runs in from the left edge and joins the bar below */
+.sn-hb .sn-wrap { position: absolute; left: 0; right: 0; bottom: 0; }
+.sn-hs .sn-hb h1 { position: relative; white-space: normal; width: fit-content; max-width: 13.6em; padding: 0.55em 0.75em 0.1em 0; font-size: clamp(2.4rem, min(1rem + 3.7vw, 9vh), 5rem); line-height: 1; letter-spacing: -0.04em; color: #fff; }
+.sn-hb h1::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: 100vw; background: var(--sn-forest); }
+.sn-hb .sn-wrap { z-index: 1; }
+@media (max-width: 760px) {
+  .sn .sn-hb img { height: auto; aspect-ratio: 1.15; }
+  .sn-hb .sn-wrap { position: relative; }
+  .sn-hs .sn-hb h1 { padding: 1.75rem 0 0; font-size: clamp(2.6rem, 11.6vw, 4rem); }
+  .sn-hb h1::before { display: none; }
+}

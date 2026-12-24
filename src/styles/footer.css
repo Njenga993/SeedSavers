@@ -1,457 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+.sn-footer { background: var(--sn-forest); color: var(--sn-on-forest); }
+.sn .sn-strip { width: 100%; height: clamp(56px, 7vw, 108px); object-fit: cover; }
 
-:root {
-  --s-font: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
-  --s-font-size-base: 16px;
-  --s-font-size-small: 0.95rem;
-  --s-font-size-medium: 1.05rem;
-  --s-font-size-large: 1.2rem;
-  --s-font-weight-normal: 400;
-  --s-font-weight-medium: 500;
-  --s-font-weight-semibold: 600;
-  --s-font-weight-bold: 700;
-  
-  --primary-color: #235835;
-  --secondary-color: #c3f2c3;
-  --gold-accent: #d4af37;
-  --dark-bg: #2a2a2a;
-  --darker-bg: #1e1e1e;
-  --text-light: #f5f5f5;
-  --text-gray: #cccccc;
-  --transition: all 0.3s ease;
-}
-
-/* Typography Consistency */
-.footer,
-.footer *,
-.faq-section,
-.faq-section *,
-.footer-bottom,
-.footer-bottom * {
-  font-family: var(--s-font);
-  font-size: var(--s-font-size-base);
-  font-weight: var(--s-font-weight-normal);
-  line-height: 1.6;
-}
-
-/* Headings */
-.footer-title,
-.faq-toggle h3,
-.faq-question,
-.footer-newsletter h4 {
-  font-size: var(--s-font-size-large);
-  font-weight: var(--s-font-weight-semibold);
-  font-family: var(--s-font);
-}
-
-/* Paragraph / Body Text */
-.footer-about,
-.footer-links a,
-.footer-contact li,
-.faq-answer,
-.footer-bottom-content,
-.footer-newsletter-form input,
-.footer-newsletter-form button {
-  font-size: var(--s-font-size-small);
-  font-weight: var(--s-font-weight-normal);
-}
-
-/* Strong or special labels */
-.organic-badge,
-.faq-icon,
-.footer-links a:hover,
-.footer-social a,
-.footer-newsletter-form button,
-.faq-question {
-  font-weight: var(--s-font-weight-semibold);
-}
-
-.footer {
-  background-color: var(--dark-bg);
-  color: var(--text-light);
-  position: relative;
-  overflow: hidden;
-}
-
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), transparent);
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-
-.footer-top {
-  padding: 3rem 0;
-}
-
-.footer-grid {
+.sn-footer-top {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 3rem 4rem;
+  align-items: end;
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(3rem, 5vw, 4.5rem);
 }
+.sn-slogan { font-size: clamp(2.6rem, 1.6rem + 3.8vw, 5rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; color: #fff; }
+.sn-slogan span { display: block; }
 
-.footer-col {
-  margin-bottom: 1.5rem;
-}
-
-.logo-col {
-  max-width: 300px;
-}
-
-.footer-logo {
-  margin-bottom: 1.5rem;
-}
-
-.logo-img {
-  height: 60px;
-  margin-bottom: 0.5rem;
-}
-
-.organic-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background-color: rgba(35, 88, 53, 0.3);
-  color: var(--secondary-color);
-  padding: 0.3rem 0.8rem;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-}
-
-.footer-about {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-  color: var(--text-gray);
-}
-
-.footer-social {
-  display: flex;
-  gap: 1rem;
-}
-
-.footer-social a {
-  color: var(--text-light);
-  background-color: rgba(255, 255, 255, 0.1);
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-  font-size: 0.9rem;
-}
-
-.footer-social a:hover {
-  background-color: var(--primary-color);
-  color: white;
-  transform: translateY(-3px);
-}
-
-.footer-title {
-  font-size: 1.2rem;
-  margin-bottom: 1.5rem;
-  position: relative;
-  padding-bottom: 0.7rem;
-  color: var(--secondary-color);
-}
-
-.footer-title::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 50px;
-  height: 2px;
-  background-color: var(--primary-color);
-}
-
-.footer-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.footer-links li {
-  margin-bottom: 0.8rem;
-}
-
-.footer-links a {
-  color: var(--text-gray);
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: var(--transition);
-  display: inline-block;
-}
-
-.footer-links a:hover {
-  color: var(--secondary-color);
-  transform: translateX(5px);
-}
-
-.footer-contact {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 2rem;
-}
-
-.footer-contact li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.8rem;
-  margin-bottom: 1rem;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--text-gray);
-}
-
-.footer-contact svg {
-  color: var(--primary-color);
-  margin-top: 0.2rem;
-  flex-shrink: 0;
-}
-
-/* Footer Newsletter Styles */
-.footer-newsletter {
-  margin-top: 2rem;
-}
-
-.footer-newsletter h4 {
-  font-size: 1rem;
-  margin-bottom: 1rem;
-  color: var(--secondary-color);
-}
-
-.footer-newsletter-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.footer-newsletter-form input {
+.sn-subscribe { position: relative; }
+.sn-subscribe label { display: block; margin-bottom: 0.75rem; font-size: 1.2rem; font-weight: 600; color: #fff; }
+.sn-subscribe-row { display: flex; gap: 0.5rem; }
+.sn-subscribe input[type='email'] {
   flex: 1;
-  min-width: 200px;
-  padding: 0.7rem 1rem;
-  border: none;
+  min-width: 0;
+  min-height: 50px;
+  padding: 0 1rem;
+  font: inherit;
+  color: var(--sn-ink);
+  background: #fff;
+  border: 0;
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.1);
-  color: var(--text-light);
-  font-size: 0.9rem;
 }
+.sn-subscribe input::placeholder { color: #69756c; }
+.sn .sn-honeypot { position: absolute; left: -5000px; }
+.sn-subscribe-status { min-height: 1.6em; margin-top: 0.5rem; }
 
-.footer-newsletter-form input::placeholder {
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.footer-newsletter-form input:focus {
-  outline: 1px solid var(--primary-color);
-  background-color: rgba(255, 255, 255, 0.15);
-}
-
-.footer-newsletter-form button {
-  padding: 0.7rem 1.5rem;
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.footer-newsletter-form button:hover {
-  background-color: #1a472a;
-  transform: translateY(-2px);
-}
-
-/* FAQ Section - Removed all borders */
-.faq-section {
-  width: 100%;
-  background-color: var(--darker-bg);
-  /* Removed all border properties */
-}
-
-.faq-toggle {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  padding: 1.5rem 0;
-  background: none;
-  border: none;
-  color: var(--text-light);
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.faq-toggle:hover {
-  opacity: 0.9;
-}
-
-.faq-toggle h3 {
-  margin: 0;
-  
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.faq-icon {
-  
-  font-size: 1.2rem;
-  
-  background: rgba(35, 88, 53, 0.2);
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.faq-toggle[aria-expanded="true"] .faq-icon {
-  transform: rotate(180deg);
-  background: rgba(35, 88, 53, 0.3);
-}
-
-.faq-content {
-  padding: 0 0 2rem;
-}
-
-.faq-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.faq-row {
+.sn-footer-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  gap: 3rem 2.5rem;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  border-top: 1px solid #38553f;
 }
+.sn-footer-about p { max-width: 34ch; margin: 1.25rem 0 1rem; }
+.sn-footer-about .sn-social { margin-left: -12px; }
+.sn-footer h2 { margin-bottom: 1rem; font-size: 1.05rem; letter-spacing: 0; color: #fff; }
+.sn-footer nav a { display: inline-block; padding: 0.3rem 0; }
+.sn-footer address p { margin-bottom: 0.6rem; }
+.sn-footer nav a:hover, .sn-footer address a:hover, .sn-footer-end a:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--sn-gold); text-underline-offset: 5px; }
 
-.faq-item {
-  background: rgba(0, 0, 0, 0.2);
-  padding: 1.5rem;
-  border-radius: 6px;
-  /* Removed border-left property */
-  transition: var(--transition);
-}
+.sn-footer-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding-block: 1.5rem 2rem; border-top: 1px solid #38553f; font-size: 0.95rem; }
 
-.faq-item:hover {
-  transform: translateY(-3px);
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.faq-question {
-  color: var(--secondary-color);
-  margin: 0 0 1rem 0;
-  font-size: 1.1rem;
-  font-weight: 600;
-}
-
-.faq-answer {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-gray);
-}
-
-/* Footer Bottom */
-.footer-bottom {
-  background-color: var(--darker-bg);
-  padding: 1.5rem 0;
-}
-
-.footer-bottom-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  text-align: center;
-  color: var(--text-gray);
-  font-size: 0.9rem;
-}
-
-.footer-bottom-content a {
-  color: var(--text-gray);
-  text-decoration: none;
-  transition: var(--transition);
-}
-
-.footer-bottom-content a:hover {
-  color: var(--secondary-color);
-}
-
-.footer-legal {
-  display: flex;
-  gap: 1.5rem;
-}
-
-/* Responsive Adjustments */
-@media (min-width: 992px) {
-  .faq-row {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  /* Improved newsletter layout for large screens */
-  .footer-newsletter-form {
-    flex-direction: row;
-  }
-  
-  .footer-newsletter-form input {
-    min-width: 250px;
-  }
-}
-
-@media (max-width: 768px) {
-  .footer-top {
-    padding: 2rem 0;
-  }
-  
-  .faq-toggle h3 {
-    font-size: 1.1rem;
-  }
-  
-  .faq-content {
-    padding: 0 0 1.5rem;
-  }
-  
-  .faq-row {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-  
-  .faq-item {
-    padding: 1.2rem;
-  }
-  
-  .footer-legal {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  
-  /* Improved newsletter layout for mobile */
-  .footer-newsletter-form {
-    flex-direction: column;
-  }
-  
-  .footer-newsletter-form input {
-    min-width: 100%;
-  }
-  
-  .footer-newsletter-form button {
-    width: 100%;
-  }
+@media (max-width: 999px) { .sn-footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .sn-footer-top { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .sn-footer-grid { gap: 2.5rem 1.5rem; }
+  .sn-footer-about, .sn-footer address { grid-column: 1 / -1; }
+  .sn-footer-end { padding-bottom: 5rem; }
 }

@@ -1,0 +1,186 @@
+// Community seed banks listed by county. Add new ones to the right county here.
+export interface County {
+  name: string;
+  banks: string[];
+}
+
+export const SEED_BANKS: County[] = [
+  {
+    name: 'Baringo',
+    banks: [
+      'Chemeron Seed Bank',
+      'Chomyiet Seed Bank',
+      'Endorois Community Seed Bank',
+      'Kaptich Farmers Seed Bank',
+      'Kupapel Seed Bank',
+      'Lamalok Seed Bank',
+      'Meoro Seed Bank',
+      'Naapu Seed Bank',
+      'Naitoty Seed Bank',
+      'Namunyak Seed Bank',
+      'Ngerotet Seed Bank',
+      'Ngoipiriri',
+      'Pasinai Farmers Seed Bank',
+      'Seed Savers Seed Bank',
+      'Sossion Community Seed Bank',
+      'Toloshie Seed Bank',
+    ],
+  },
+  {
+    name: 'Bungoma',
+    banks: [
+      'Bukembe Community Seed Bank',
+      'Bulondo Seed Bank',
+      'Mechimeru Seed Bank',
+    ],
+  },
+  {
+    name: 'Kajiado',
+    banks: [
+      'Nooya Cga Seed Bank',
+    ],
+  },
+  {
+    name: 'Kakamega',
+    banks: [
+      'Bushieni Community Seed Bank',
+      'Butere Wasafi Seed Bank',
+      'Emukaya Seed Bank',
+      'Eshilakwe Seed Bank',
+      'Eshilakwe group Seed Bank',
+      'Eshironyanga Seed Bank',
+      'Igotse Farmers Seed Bank',
+      'Mahondo Community Seed Bank',
+      'Mahondo Seed Bank',
+      'Motomwaka Seed Bank',
+      'Mumias West Farmers Community Seed Bank',
+      'Munduma Seed Bank',
+      'Munenga Seed Bank',
+      'Murumba Seed Bank',
+      'Musamba Seed Bank',
+      'Musanda Seed Bank',
+      'Muunduma Community Seed Bank',
+      'Mwiyega Community Seed Bank',
+      'Navakholo Seed Bank',
+      'Upendo Emulakha Seed Bank',
+      'Vision Igotse Seed Bank',
+      'Wambulishe Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Kisumu',
+    banks: [
+      'Kabudi-Agoro Community Seed Bank',
+      'Nyando Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Lamu',
+    banks: [
+      'Lamu Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Machakos',
+    banks: [
+      'Odonyo Sabuk Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Murang’a',
+    banks: [
+      'Kadara Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Nakuru',
+    banks: [
+      'Belacom Seed Bank',
+      'Dondori Farmers Seed Bank',
+      'Ebenezar Seed Bank',
+      'Eden Community Seed Bank',
+      'Fifty Strong Seed Bank',
+      'Gema Seed Bank',
+      'Gilgil Township Seed Bank',
+      'Good Luck Seed Bank',
+      'Kamathatha Muoroto Seed Bank',
+      'Kambaa Self Help Group',
+      'Kampi Moto',
+      'Kasambara Bidii',
+      'Kasambara Bidii Community Seed Bank',
+      'Kiahiti Seed Bank',
+      'Kiamanji Seed Bank',
+      'Kiambogo Seed Bank',
+      'Kigogo Community Seed Bank',
+      'Kikopey Seed Bank',
+      'Makongo Farmers Seed Bank',
+      'Maraigushu Seed Bank',
+      'Mau Narok Seed Bank',
+      'Mbegi Jiweze Seed Bank',
+      'Mbegi Seed Bank',
+      'Mbomboi Seed Bank',
+      'Muniu Seed Bank',
+      'Mwiguithanio Seed Bank',
+      'Mwireri Seed Bank',
+      'Mwiruti Seed Bank',
+      'Mzee Wanyama Community Seed Bank',
+      'Nagum Water Jar Community Seed Bank',
+      'Nyakinyua Seed Bank',
+      'Seed Savers Central Community Seed Bank',
+      'Songoloi Farmers Seed Bank',
+      'St Catherine Seed Bank',
+      'St John New CBO Seed Bank',
+      'Taka Mema Seed Bank',
+      'Team Organic',
+      'Thome Organic',
+      'Thome Organic Seed Bank',
+      'Tumaini Seed Bank',
+      'Ujumbe Mpya',
+      'United Seed Bank',
+      'Wendani Community Seed Bank',
+      'Wendani Thome',
+      'Wirutire Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Nyandarwa',
+    banks: [
+      'Melangine Seed Bank',
+    ],
+  },
+  {
+    name: 'Siaya',
+    banks: [
+      'Ambira Seed Bank',
+      'East Yiro Seed Bank',
+      'Got Osimbo Seed Bank',
+    ],
+  },
+  {
+    name: 'Turkana',
+    banks: [
+      'Kangalita Community Seed Bank',
+      'Katilu Community Seed Bank',
+      'Turkwel Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Vihiga',
+    banks: [
+      'Essunza Community Seed Bank',
+      'Essunza Seed Bank',
+      'Mwitubwi Seed Bank',
+      'Sunkai Community Seed Bank',
+      'Vigulu Community Seed Bank',
+      'Vigulu Seed Bank',
+      'Vihiga Community Seed Bank',
+    ],
+  },
+  {
+    name: 'Other',
+    banks: [
+      'Kanduku Community Seed Bank',
+      'Mwaani Community Seed Bank',
+    ],
+  },
+];

@@ -1,158 +1,79 @@
-import React, { useEffect, useState, useRef } from "react";
-import "../styles/EventPopup.css";
-import {
-  FaArrowRight,
-  FaCalendar,
-  FaMapMarkerAlt,
-  FaLaptop,
-  FaSeedling,
-} from "react-icons/fa";
-// Save the Seed Boot Camp 2027 poster in src/assets with this name
-// (or change the file name here to match yours).
-import bootCampPoster from "../assets/2027_cohort.png";
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { REGISTER_URL } from '../data/site';
+import poster from '../assets/opt/bootcamp-poster.webp';
+import '../styles/EventPopup.css';
 
-const REGISTER_URL = "https://register.seedfoodculturetourism.org/";
-// Change this to the page on your site that describes the Seed School.
-const LEARN_MORE_URL = "https://seedsaverskenya.org/seedschool";
+const SEEN_KEY = 'ssn-bootcamp-2027';
+const DELAY = 6000; // ms after the page opens
 
-const COHORTS = [
-  { key: "april", label: "April (Physical)", dates: "19th – 30th April 2027", virtual: false },
-  { key: "september", label: "September (Physical)", dates: "20th Sep – 1st Oct 2027", virtual: false },
-];
+// sessionStorage can be blocked by the browser, so never rely on it
+const wasSeen = () => {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
 
-const EventPopup: React.FC = () => {
-  const [show, setShow] = useState(false);
-  const popupRef = useRef<HTMLDivElement>(null);
-  const startY = useRef<number>(0);
-  const currentY = useRef<number>(0);
-  const isDragging = useRef<boolean>(false);
+const EventPopup = () => {
+  const ref = useRef<HTMLDialogElement>(null);
+  const [ready, setReady] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
-    setShow(true);
-
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setShow(false);
-    };
-
-    document.addEventListener("keydown", handleEscape);
-    return () => document.removeEventListener("keydown", handleEscape);
+    if (wasSeen()) return;
+    const timer = window.setTimeout(() => setReady(true), DELAY);
+    return () => window.clearTimeout(timer);
   }, []);
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    startY.current = e.touches[0].clientY;
-    currentY.current = e.touches[0].clientY;
-    isDragging.current = true;
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging.current) return;
-    currentY.current = e.touches[0].clientY;
-
-    if (popupRef.current) {
-      const deltaY = currentY.current - startY.current;
-      if (deltaY > 0) {
-        popupRef.current.style.transform = `translateY(${deltaY}px)`;
-      }
+  useEffect(() => {
+    if (!ready || !ref.current || ref.current.open) return;
+    // Don't interrupt someone who already has the menu open
+    if (document.documentElement.classList.contains('sn-locked')) return;
+    ref.current.showModal();
+    try {
+      sessionStorage.setItem(SEEN_KEY, '1');
+    } catch {
+      /* storage blocked */
     }
-  };
+  }, [ready]);
 
-  const handleTouchEnd = () => {
-    if (!isDragging.current) return;
-    isDragging.current = false;
-
-    const deltaY = currentY.current - startY.current;
-
-    if (deltaY > 100) {
-      setShow(false);
-    } else {
-      if (popupRef.current) {
-        popupRef.current.style.transform = "";
-      }
-    }
-  };
-
-  if (!show) return null;
+  if (!ready || pathname.toLowerCase() === '/seedschool') return null;
+  const close = () => ref.current?.close();
 
   return (
-    <div
-      className="event-popup-overlay"
-      onClick={() => setShow(false)}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="popup-title"
-    >
-      <div
-        className="event-popup-card"
-        ref={popupRef}
-        onClick={(e) => e.stopPropagation()}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        <button
-          className="event-popup-close"
-          onClick={() => setShow(false)}
-          aria-label="Close popup"
-        >
-          ✕
-        </button>
-
-        <div className="event-popup-content">
-          <span className="event-popup-badge">
-            <FaSeedling /> Registration Open
-          </span>
-
+    <dialog ref={ref} className="sn sn-popup" aria-labelledby="popup-title" onClick={(e) => e.target === ref.current && close()}>
+      <div className="sn-popup-body">
+        <div className="sn-popup-text">
           <h2 id="popup-title">Seed Boot Camp 2027</h2>
-
-          <p className="event-popup-subtitle">
-            Learn how to protect, save and share our seeds. Three cohorts to
-            choose from.
-          </p>
-
-          <div className="event-popup-highlights">
-            {COHORTS.map((c) => (
-              <div className="highlight-item" key={c.key}>
-                {c.virtual ? (
-                  <FaLaptop className="highlight-icon" />
-                ) : (
-                  <FaCalendar className="highlight-icon" />
-                )}
-                <span>
-                  <strong>{c.label}:</strong> {c.dates}
-                </span>
-              </div>
-            ))}
-            <div className="highlight-item">
-              <FaMapMarkerAlt className="highlight-icon" />
-              <span>Gilgil, Kenya (physical cohorts) · USD 1,000</span>
-            </div>
-          </div>
-
-          <div className="event-popup-actions">
-            <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="event-popup-cta primary"
-            >
-              Register Now <FaArrowRight />
+          <p>Learn how to protect, save and share our seeds. Registration is open for two classes in Gilgil, Kenya.</p>
+          <ul>
+            <li>
+              <strong>April</strong> 19 – 30 April 2027
+            </li>
+            <li>
+              <strong>September</strong> 20 September – 1 October 2027
+            </li>
+            <li>
+              <strong>Cost</strong> USD 1,000
+            </li>
+          </ul>
+          <div className="sn-actions">
+            <a className="sn-btn sn-btn-gold" href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
+              Register
             </a>
-            <a
-              href={LEARN_MORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="event-popup-cta secondary"
-            >
-              Learn More <FaArrowRight />
-            </a>
+            <Link className="sn-btn sn-btn-line" to="/SeedSchool" onClick={close}>
+              Learn more
+            </Link>
           </div>
         </div>
-
-        <div className="event-popup-poster">
-          <img src={bootCampPoster} alt="Seed Boot Camp 2027" />
-        </div>
+        <img src={poster} alt="Seed Boot Camp 2027 poster" width="560" height="700" />
+        <button type="button" className="sn-popup-close" onClick={close}>
+          Close
+        </button>
       </div>
-    </div>
+    </dialog>
   );
 };
 

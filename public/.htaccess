@@ -1,0 +1,28 @@
+Options -Indexes
+
+# Send page addresses such as /about to the React app, so they open directly
+# and survive a refresh. Limited to the main domain, so subdomains whose
+# folders sit inside public_html are not affected.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.)?seedsaverskenya\.org$ [NC]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_URI} !^/(assets|docs|\.well-known)/
+  RewriteRule ^ /index.html [L]
+</IfModule>
+
+# Files with a code in their name never change, so browsers may keep them.
+# The home page file must always be checked for a new version.
+<IfModule mod_headers.c>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|webp|png|jpe?g|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^index\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml
+</IfModule>

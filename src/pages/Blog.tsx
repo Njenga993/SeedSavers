@@ -1,170 +1,72 @@
-import React from "react";
-import { FaCalendarAlt, FaUser, FaArrowRight } from "react-icons/fa";
-import { BiTime } from "react-icons/bi";
-import { Link } from "react-router-dom";
-import { blogPosts } from "../data/blogData";
-import "../styles/Blog.css";
+import { Link } from 'react-router-dom';
+import SEO from '../components/SEO';
+import PageHead from '../components/PageHead';
+import { featuredPost as lead, otherPosts } from '../data/blogData';
 
-// ✔ Import SEO Component
-import SEO from "../components/SEO";
+const BlogPage = () => (
+  <div className="sn">
+    <SEO
+      title="Seed Knowledge Hub | Stories, Insights & Research | Seed Savers Network"
+      description="Discover expert insights, farmer stories, agroecology knowledge, and indigenous seed conservation research from Seed Savers Network Kenya. Stay updated with the latest agricultural innovations and community impact stories."
+      keywords={['farmer stories', 'seed saving knowledge', 'sustainable agriculture kenya']}
+      url="https://seedsaverskenya.org/blog"
+      image="https://seedsaverskenya.org/og-image.jpg"
+    />
 
-const BlogPage: React.FC = () => {
-  const featuredPost = blogPosts[0];
-  const otherPosts = blogPosts.slice(1);
+    <PageHead
+      tone="tint"
+      title="Seed Knowledge Hub"
+      intro="Insights, stories and research on seed conservation and sustainable agriculture."
+    />
 
-  return (
-    <div className="ssk-blog-container">
-      {/* ✅ SEO For Blog Page */}
-      <SEO
-        title="Seed Knowledge Hub | Stories, Insights & Research | Seed Savers Network"
-        description="Discover expert insights, farmer stories, agroecology knowledge, and indigenous seed conservation research from Seed Savers Network Kenya. Stay updated with the latest agricultural innovations and community impact stories."
-        keywords="seed conservation kenya, indigenous seeds africa, agroecology training, seed sovereignty, seed fairs kenya, farmer stories, sustainable agriculture kenya, seed saving knowledge"
-        url="https://seedsaverskenya.org/blog"
-      />
-
-      {/* Hero Section */}
-      <section className="ne-hero">
-        <div className="blog-hero-overlay">
-          <div className="blog-hero-content">
-            <div className="blog-hero-text">
-              <h1 className="blog-main-title">Seed Knowledge Hub</h1>
-              <p className="blog-subtitle">
-                Insights, stories, and research on seed conservation and
-                sustainable agriculture
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div className="blog-content-wrapper">
-        {/* Featured Post */}
-        <section className="blog-featured-section">
-          <div className="section-header">
-            <h2>Featured Story</h2>
-            <div className="section-divider"></div>
-          </div>
-
-          <article className="featured-article">
-            <div className="featured-image-container">
-              <img
-                src={featuredPost.image}
-                alt={featuredPost.title}
-                className="featured-image"
-              />
-              <div className="featured-badge">Featured</div>
-            </div>
-
-            <div className="featured-content">
-              <div className="article-meta">
-                <span className="meta-item">
-                  <FaUser /> {featuredPost.author}
-                </span>
-                <span className="meta-item">
-                  <FaCalendarAlt /> {featuredPost.date}
-                </span>
-                <span className="meta-item">
-                  <BiTime /> {featuredPost.readTime}
-                </span>
-              </div>
-
-              <h3 className="article-title">{featuredPost.title}</h3>
-              <p className="article-excerpt">{featuredPost.excerpt}</p>
-
-              <div className="article-tags">
-                {featuredPost.tags.map((tag, i) => (
-                  <span key={i} className="article-tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* ✅ FEATURED POST CTAs (NEW – SAFE & GUARDED) */}
-              {featuredPost.ctas && featuredPost.ctas.length > 0 && (
-                <div className="ne-featured-cta-wrapper">
-                  {featuredPost.ctas.map((cta, index) => (
-                    <a
-                      key={index}
-                      href={cta.href}
-                      target={cta.target ?? "_self"}
-                      rel={
-                        cta.target === "_blank"
-                          ? "noopener noreferrer"
-                          : undefined
-                      }
-                      className={`ne-featured-cta-btn ${
-                        cta.variant === "secondary"
-                          ? "ne-featured-cta-btn--secondary"
-                          : "ne-featured-cta-btn--primary"
-                      }`}
-                    >
-                      {cta.label}
-                    </a>
-                  ))}
-                </div>
-              )}
-
-              <Link
-                to={`/blog/${featuredPost.slug}`}
-                className="article-read-more"
+    <section className="sn-section sn-wrap" aria-label="Featured story">
+      <article className="sn-lead-story">
+        <Link to={`/blog/${lead.slug}`} tabIndex={-1} aria-hidden="true">
+          <img src={lead.image} alt="" width="1200" height="800" fetchPriority="high" />
+        </Link>
+        <div>
+          <h2>
+            <Link to={`/blog/${lead.slug}`}>{lead.title}</Link>
+          </h2>
+          <p className="sn-date">
+            {[lead.author, lead.date, lead.readTime].filter(Boolean).join(', ')}
+          </p>
+          <p>{lead.excerpt}</p>
+          <div className="sn-actions">
+            {lead.ctas?.map((c) => (
+              <a
+                key={c.href}
+                className={`sn-btn ${c.variant === 'secondary' ? 'sn-btn-line' : 'sn-btn-dark'}`}
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                Read Full Story
-                <FaArrowRight className="arrow-icon" />
-              </Link>
-            </div>
-          </article>
-        </section>
-
-        {/* Blog Posts Grid */}
-        <section className="blog-posts-section">
-          <div className="section-header">
-            <h2>Latest Articles</h2>
-            <div className="section-divider"></div>
-          </div>
-
-          <div className="posts-grid">
-            {otherPosts.map((post) => (
-              <article key={post.id} className="post-card">
-                <div className="post-image-container">
-                  <img src={post.image} alt={post.title} />
-                  <div className="post-overlay"></div>
-                </div>
-
-                <div className="post-content">
-                  <div className="post-meta">
-                    <span className="meta-item">
-                      <FaUser /> {post.author}
-                    </span>
-                    <span className="meta-item">
-                      <FaCalendarAlt /> {post.date}
-                    </span>
-                  </div>
-
-                  <h4 className="post-title">{post.title}</h4>
-                  <p className="post-excerpt">{post.excerpt}</p>
-
-                  <div className="post-footer">
-                    <div className="post-tags">
-                      {post.tags.slice(0, 2).map((tag, i) => (
-                        <span key={i} className="post-tag">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <Link to={`/blog/${post.slug}`} className="post-read-more">
-                      Read More
-                      <FaArrowRight />
-                    </Link>
-                  </div>
-                </div>
-              </article>
+                {c.label}
+              </a>
             ))}
           </div>
-        </section>
+        </div>
+      </article>
+    </section>
+
+    <section className="sn-tint" aria-labelledby="articles-title">
+      <div className="sn-section sn-wrap">
+        <h2 id="articles-title" style={{ marginBottom: '2.5rem' }}>
+          Latest articles
+        </h2>
+        <div className="sn-posts">
+          {otherPosts.map((p) => (
+            <Link key={p.id} to={`/blog/${p.slug}`}>
+              <img src={p.image} alt="" width="600" height="400" loading="lazy" />
+              <h3>{p.title}</h3>
+              <p className="sn-excerpt">{p.excerpt}</p>
+              <p className="sn-date">{p.date}</p>
+            </Link>
+          ))}
+        </div>
       </div>
-    </div>
-  );
-};
+    </section>
+  </div>
+);
 
 export default BlogPage;

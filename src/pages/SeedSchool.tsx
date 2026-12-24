@@ -1,420 +1,257 @@
-import {
-  FaCalendarAlt,
-  FaMapMarkerAlt,
-  FaUsers,
-  FaGlobe,
-  FaArrowRight,
-  FaPhoneAlt,
-  FaLaptop
-} from 'react-icons/fa';
-import '../styles/School.css';
-import foundingImg from '../assets/seedschool.webp';
-import founding from '../assets/seed_pic.webp';
+import SEO from '../components/SEO';
+import PageHead from '../components/PageHead';
+import Facts from '../components/Facts';
+import Video from '../components/Video';
+import Quotes from '../components/Quotes';
+import { PHONE_DISPLAY, PHONE_LINK, REGISTER_URL } from '../data/site';
+import lawnLarge from '../assets/opt/lawn-1400.webp';
+import lawnSmall from '../assets/opt/lawn-800.webp';
+import campLarge from '../assets/opt/bootcamp-1600.webp';
+import campSmall from '../assets/opt/bootcamp-800.webp';
+import mosaic from '../assets/opt/mosaic.webp';
+import groupA from '../assets/opt/school-a.webp';
+import groupB from '../assets/opt/school-b.webp';
+import groupC from '../assets/opt/school-c.webp';
+import produce from '../assets/opt/produce.webp';
 
-// ---------------------------------------------------------------------------
-// Registration app. Change this one line if the registration site moves
-// (for example to https://register.seedsaverskenya.org/ later).
-// ---------------------------------------------------------------------------
-const REGISTER_URL = 'https://register.seedfoodculturetourism.org/';
+// The keys must match the cohorts in the registration app
+const COHORTS = [
+  { key: 'april', month: 'April 2027', dates: '19 – 30 April 2027' },
+  { key: 'september', month: 'September 2027', dates: '20 September – 1 October 2027' },
+];
 
-const CONTACT_PHONE_DISPLAY = '+254 712 451 777';
-const CONTACT_PHONE_LINK = 'tel:+254712451777';
+const TOPICS = [
+  'Seed security assessment',
+  'Seed banking and preservation',
+  'Seed movement building',
+  'Seed policies and farmers’ rights',
+  'Use of judicial action in advocacy',
+];
 
-// Opens the registration form with the chosen cohort already selected.
-// The keys (april, june, september) match the registration app.
-const registerLink = (cohortKey?: string): string =>
-  cohortKey ? `${REGISTER_URL}?cohort=${cohortKey}` : REGISTER_URL;
+const WHO = [
+  'Farmers and seed custodians',
+  'Organisations supporting farmers to take part, or building their own team’s capacity on seed issues',
+  'Agricultural extension officers',
+  'NGO staff working on food sovereignty',
+  'Researchers and students in agriculture',
+  'Youth and community organizers',
+  'Development partners and institutions interested in agroecology and seed systems',
+];
 
-interface Cohort {
-  key: string;
-  month: string;
-  mode: 'Physical' | 'Virtual';
-  dates: string;
-  location: string;
-}
-
-const COHORTS_2027: Cohort[] = [
+const EDITIONS = [
   {
-    key: 'april',
-    month: 'April 2027',
-    mode: 'Physical',
-    dates: '19th - 30th April 2027',
-    location: 'Seed Savers Network Training Center, Gilgil, Kenya'
+    title: '3rd Seed School, 2025',
+    theme: 'Strengthening African Seed Sovereignty',
+    people: '92 participants from 15 countries',
+    photo: { large: campLarge, small: campSmall, alt: 'Seen from above, the class stands in formation to spell the word SEED' },
+    highlights: [
+      'Intensive training on seed conservation techniques',
+      'Field visits to community seed banks',
+      'Policy advocacy workshops',
+      'Hands-on seed saving practices',
+    ],
+    outcomes: [
+      'Established 5 new seed saving initiatives',
+      'Created pan-African seed savers network',
+      'Developed advocacy strategy for seed laws',
+      'Trained 42 seed ambassadors',
+    ],
   },
   {
-    key: 'september',
-    month: 'September 2027',
-    mode: 'Physical',
-    dates: '20th September - 1st October 2027',
-    location: 'Seed Savers Network Training Center, Gilgil, Kenya'
-  }
+    title: '2nd Seed School, 2024',
+    theme: 'Foundations of Seed Saving',
+    people: '88 participants from 9 countries',
+    highlights: [
+      'Basic seed conservation principles',
+      'Introduction to agroecology',
+      'Community seed bank establishment',
+      'Participatory plant breeding',
+    ],
+    outcomes: [
+      'Launched 3 community seed banks',
+      'Formed East African seed savers alliance',
+      'Documented 50 traditional varieties',
+      'Trained 28 seed guardians',
+    ],
+  },
 ];
 
-const WHAT_YOU_WILL_LEARN: string[] = [
-  'Seed Security Assessment',
-  'Seed Banking and Preservation',
-  'Seed Movement Building',
-  "Seed Policies & Farmers' Rights",
-  'Use of Judicial Action in Advocacy'
-];
+const SeedSchool = () => (
+  <div className="sn">
+    <SEO
+      title="Seed Boot Camp 2027 | Seed School Training in Gilgil, Kenya | Seed Savers Network"
+      description="Join Seed Boot Camp 2027 in Gilgil, Kenya: two weeks of hands-on training in seed saving, seed banking, seed policy and farmers' rights. April and September classes, USD 1,000."
+      url="https://seedsaverskenya.org/SeedSchool"
+      image="https://seedsaverskenya.org/og-image.jpg"
+      keywords={['seed school Kenya', 'seed boot camp 2027', 'seed saving training Africa']}
+    />
 
-interface SeedSchoolEdition {
-  year: string;
-  title: string;
-  location: string;
-  participants: number;
-  countries: number;
-  theme: string;
-  image: string;
-  highlights: string[];
-  outcomes: string[];
-}
+    <PageHead
+      title="Seed Boot Camp 2027"
+      intro="Two weeks in Gilgil with the farmers, seed custodians and grassroots movements shaping seed and food sovereignty in Kenya."
+      photo={{ large: lawnLarge, small: lawnSmall, alt: 'Seed School participants gather in a circle on the lawn', focus: '50% 75%' }}
+    >
+      <a className="sn-btn sn-btn-gold" href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
+        Register
+      </a>
+      <a className="sn-btn sn-btn-line" href="#seedschool-cost">
+        Cost and what’s included
+      </a>
+    </PageHead>
 
-const SeedSchool = () => {
-  // Data for previous seed schools
-  const seedSchools: SeedSchoolEdition[] = [
-    {
-      year: '2025',
-      title: '3rd Seed Seed School',
-      location: 'Seed Savers Network Training Center, Gilgil, Kenya',
-      participants: 92,
-      countries: 15,
-      theme: 'Strengthening African Seed Sovereignty',
-      image: founding,
-      highlights: [
-        'Intensive training on seed conservation techniques',
-        'Field visits to community seed banks',
-        'Policy advocacy workshops',
-        'Hands-on seed saving practices'
-      ],
-      outcomes: [
-        'Established 5 new seed saving initiatives',
-        'Created pan-African seed savers network',
-        'Developed advocacy strategy for seed laws',
-        'Trained 42 seed ambassadors'
-      ]
-    },
-    {
-      year: '2024',
-      title: '2nd seed savers seed school',
-      location: 'Seed Savers Network Training Center, Gilgil, Kenya',
-      participants: 88,
-      countries: 9,
-      theme: 'Foundations of Seed Saving',
-      image: foundingImg,
-      highlights: [
-        'Basic seed conservation principles',
-        'Introduction to agroecology',
-        'Community seed bank establishment',
-        'Participatory plant breeding'
-      ],
-      outcomes: [
-        'Launched 3 community seed banks',
-        'Formed East African seed savers alliance',
-        'Documented 50 traditional varieties',
-        'Trained 28 seed guardians'
-      ]
-    }
-  ];
-
-  return (
-    <div className="seed-school-page">
-      {/* Hero Section */}
-      <section className="seed-school-hero">
-        <div className="S-hero-overlay">
-          <div className="S-container">
-            <h1>Seed Boot Camp 2027</h1>
-            <p className="S-hero-subtitle">Cultivating the next generation of seed guardians</p>
-            <div className="S-hero-stats">
-              <div className="S-stat">
-                <FaUsers className="S-stat-icon" />
-                <span>200+ Participants Trained</span>
-              </div>
-              <div className="S-stat">
-                <FaGlobe className="S-stat-icon" />
-                <span>35+ Countries</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Upcoming School Section */}
-      <section id="seedschool-upcoming" className="school-content">
-        <div className="container">
-          <div className="upcoming-school">
-            <div className="school-header">
-              <h2>Seed Boot Camp 2027</h2>
-              <div className="school-details">
-                <div className="detail-item">
-                  <FaCalendarAlt className="detail-icon" />
-                  <span>Three cohorts: April, June and September 2027</span>
-                </div>
-                <div className="detail-item">
-                  <FaMapMarkerAlt className="detail-icon" />
-                  <span>Gilgil, Kenya (physical) and online (virtual)</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="school-description">
-              <h3>Join us for a hands-on seed journey rooted in farmer knowledge and community practices</h3>
+    <section id="seedschool-upcoming" className="sn-section sn-wrap sn-split" aria-labelledby="camp-title">
+      <h2 id="camp-title">Choose your class</h2>
+      <div>
+        <p className="sn-split-lead">
+          A hands-on seed journey rooted in farmer knowledge and community practice, for individuals and institutions who
+          want to understand farmer-managed seed systems, agroecology and farmer-led advocacy.
+        </p>
+        <div className="sn-cohorts" id="seedschool-cohorts">
+          {COHORTS.map((c) => (
+            <article className="sn-cohort" key={c.key}>
+              <h3>{c.month}</h3>
               <p>
-                The Seed Boot Camp is an immersive, hands-on learning experience designed for individuals
-                and institutions seeking to deeply understand farmer-managed seed systems, agroecology, and farmer-led advocacy.
-                Rooted in real community practice, the Boot Camp brings participants face to face with farmers, seed custodians,
-                and grassroots movements that are actively shaping seed and food sovereignty in Kenya.
+                {c.dates}
+                <br />
+                Seed Savers Network Training Center, Gilgil
               </p>
-
-              {/* The three 2027 cohorts */}
-              <div className="cohort-section" id="seedschool-cohorts">
-                <h4>2027 Cohorts</h4>
-                <div className="cohort-grid">
-                  {COHORTS_2027.map((cohort) => {
-                    const isVirtual = cohort.mode === 'Virtual';
-                    return (
-                      <div
-                        key={cohort.key}
-                        className={`cohort-card${isVirtual ? ' virtual' : ''}`}
-                      >
-                        <span className={`cohort-badge${isVirtual ? ' virtual' : ''}`}>
-                          {cohort.mode}
-                        </span>
-                        <h5>{cohort.month}</h5>
-                        <div className="cohort-meta">
-                          <FaCalendarAlt className="cohort-icon" />
-                          <span>{cohort.dates}</span>
-                        </div>
-                        <div className="cohort-meta">
-                          {isVirtual ? (
-                            <FaLaptop className="cohort-icon" />
-                          ) : (
-                            <FaMapMarkerAlt className="cohort-icon" />
-                          )}
-                          <span>{cohort.location}</span>
-                        </div>
-                        <a
-                          href={registerLink(cohort.key)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary"
-                        >
-                          Register for {cohort.month.split(' ')[0]} <FaArrowRight />
-                        </a>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* What participants will learn */}
-              <div className="program-highlights">
-                <h4>What You Will Learn</h4>
-                <div className="learn-grid">
-                  {WHAT_YOU_WILL_LEARN.map((topic, index) => (
-                    <div key={topic} className="learn-card">
-                      <span className="learn-number">{index + 1}</span>
-                      <span className="learn-title">{topic}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="registration-section">
-                <h4>Registration Information</h4>
-                <div className="registration-details">
-                  <div className="reg-detail">
-                    <h5>Who Should Apply</h5>
-                    <ul>
-                      <li>Farmers and seed custodians</li>
-                      <li>Organisations seeking to support farmers' participation or capacity build their team on seed issues.</li>
-                      <li>Agricultural extension officers</li>
-                      <li>NGO staff working on food sovereignty</li>
-                      <li>Researchers and students in agriculture</li>
-                      <li>Youth and community organizers</li>
-                      <li>Development partners and institutions interested in agroecology and seed systems</li>
-                    </ul>
-                  </div>
-                  <div className="reg-detail">
-                    <h5>Course Cost</h5>
-                    <ul>
-                      <li><strong>USD 1,000</strong> per participant</li>
-                      <li>
-                        Physical cohorts (April and September), about two weeks of training, cover
-                        meals, accommodation, excursion, tuition, conference cost and training materials
-                      </li>
-                      
-                      <li>Pay securely by card (Visa, Mastercard or Amex) or by M-Pesa (KES 130,000)</li>
-                    </ul>
-                  </div>
-                </div>
-                <div className="cta-buttons">
-                  <a
-                    href={registerLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary"
-                  >
-                    Register Now <FaArrowRight />
-                  </a>
-                </div>
-                <p className="contact-line">
-                  <FaPhoneAlt className="contact-icon" />
-                  Questions? Call <a href={CONTACT_PHONE_LINK}>{CONTACT_PHONE_DISPLAY}</a>
-                </p>
-              </div>
-            </div>
-          </div>
+              <a className="sn-btn sn-btn-dark" href={`${REGISTER_URL}?cohort=${c.key}`} target="_blank" rel="noopener noreferrer">
+                Register for {c.month.split(' ')[0]}
+              </a>
+            </article>
+          ))}
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Previous Schools Section */}
-      <section id="seedschool-previous" className="school-content alt-bg">
-        <div className="container">
-          <div className="previous-schools">
-            <h2>Previous Seed Schools</h2>
-            <p className="section-intro">
-              Our previous seed schools have trained over 200 participants from 35 countries,
-              creating a powerful network of seed guardians working to preserve agricultural heritage.
-            </p>
-
-            {seedSchools.map((school, index) => (
-              <div key={index} className="school-detail">
-                <div className="school-banner">
-                  <img src={school.image} alt={school.title} />
-                  <div className="banner-overlay">
-                    <h3>{school.title}</h3>
-                    <p>{school.theme}</p>
-                  </div>
-                </div>
-
-                <div className="school-stats">
-                  <div className="stat-card">
-                    <FaMapMarkerAlt className="stat-icon" />
-                    <div className="stat-content">
-                      <h4>Location</h4>
-                      <p>{school.location}</p>
-                    </div>
-                  </div>
-                  <div className="stat-card">
-                    <FaUsers className="stat-icon" />
-                    <div className="stat-content">
-                      <h4>Participants</h4>
-                      <p>{school.participants} from {school.countries} countries</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="school-content-grid">
-                  <div className="content-column">
-                    <h4>Program Highlights</h4>
-                    <ul className="highlight-list">
-                      {school.highlights.map((highlight, idx) => (
-                        <li key={idx}>{highlight}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="content-column">
-                    <h4>Key Outcomes</h4>
-                    <ul className="outcome-list">
-                      {school.outcomes.map((outcome, idx) => (
-                        <li key={idx}>{outcome}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
+    <section className="sn-tint" aria-labelledby="learn-title">
+      <div className="sn-section sn-wrap sn-halves">
+        <img src={mosaic} width="800" height="571" loading="lazy" alt="A flower made from coloured seeds beside the word Kenya, made by Seed School participants" />
+        <div>
+          <h2 id="learn-title">What you will learn</h2>
+          <ul className="sn-bullets" style={{ fontSize: '1.25rem' }}>
+            {TOPICS.map((t) => (
+              <li key={t}>{t}</li>
             ))}
-
-            <div className="video-section">
-              <h4>Watch the Recap</h4>
-              <div className="video-container">
-                <iframe
-                  width="560"
-                  height="315"
-                  src="https://www.youtube.com/embed/zCtXqpJgXDk?si=pZ0h3Mtqbz_9V2RT"
-                  title="YouTube video player"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                  className="video-iframe"
-                ></iframe>
-              </div>
-            </div>
-          </div>
+          </ul>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Gallery Section */}
-      <section id="seedschool-gallery" className="school-content">
-        <div className="container">
-          <div className="gallery-section">
-            <h2>Seed School Gallery</h2>
-            <p className="section-intro">
-              Explore moments from our previous Seed Schools through photos and videos that capture
-              the learning, sharing, and community building that happens during these transformative events.
-            </p>
-
-            <div className="gallery-content">
-              <div className="video-section">
-                <h4>Watch the Recap</h4>
-                <div className="video-container">
-                  <iframe
-                    width="560"
-                    height="315"
-                    src="https://www.youtube.com/embed/5JWQw6SEEjw?si=ef6WHP92dvQ6dPzb"
-                    title="YouTube video player"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    allowFullScreen
-                    className="video-iframe"
-                  ></iframe>
-                </div>
-              </div>
-            </div>
-          </div>
+    <section id="seedschool-cost" className="sn-section sn-wrap sn-split" aria-labelledby="cost-title">
+      <div>
+        <h2 id="cost-title">USD 1,000 per person</h2>
+        <p className="sn-sub">
+          Covers about two weeks of training with meals, accommodation, excursion, tuition, conference cost and training
+          materials.
+        </p>
+        <p className="sn-sub">Pay by card (Visa, Mastercard or Amex) or by M-Pesa (KES 130,000).</p>
+      </div>
+      <div>
+        <h3 style={{ marginBottom: '1rem' }}>Who should apply</h3>
+        <ul className="sn-bullets">
+          {WHO.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ul>
+        <div className="sn-actions" style={{ marginTop: '2rem' }}>
+          <a className="sn-btn sn-btn-dark" href={REGISTER_URL} target="_blank" rel="noopener noreferrer">
+            Register
+          </a>
+          <a className="sn-btn sn-btn-line" href={PHONE_LINK}>
+            Call {PHONE_DISPLAY}
+          </a>
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* Testimonials Section */}
-      <section id="seedschool-testimonials" className="testimonials-section">
-        <div className="container">
-          <h2>What Participants Say</h2>
-          <div className="testimonials-grid">
-            <div className="testimonial-card">
-              <div className="testimonial-content">
-                <p>"The Seed School transformed my understanding of seed sovereignty. I returned to my community and established our first community seed bank."</p>
+    <section id="seedschool-previous" className="sn-tint" aria-labelledby="previous-title">
+      <div className="sn-section sn-wrap">
+        <h2 id="previous-title">Previous Seed Schools</h2>
+        <Facts
+          items={[
+            ['200+', 'Participants trained'],
+            ['35+', 'Countries represented'],
+            ['3', 'Boot camps hosted'],
+          ]}
+        />
+        {EDITIONS.map((e) => (
+          <article className="sn-edition" key={e.title}>
+            {e.photo && (
+              <img
+                src={e.photo.large}
+                srcSet={`${e.photo.small} 800w, ${e.photo.large} 1600w`}
+                sizes="92vw"
+                alt={e.photo.alt}
+                loading="lazy"
+              />
+            )}
+            <div className="sn-edition-body">
+              <div>
+                <h3>{e.title}</h3>
+                <p>{e.theme}</p>
+                <p className="sn-date">{e.people}</p>
               </div>
-              <div className="testimonial-author">
-                <h4>Robert Agwank</h4>
-                <p>Uganda, 2025 Participant</p>
+              <div>
+                <h4>Program highlights</h4>
+                <ul className="sn-bullets">
+                  {e.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4>Key outcomes</h4>
+                <ul className="sn-bullets">
+                  {e.outcomes.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
               </div>
             </div>
-            <div className="testimonial-card">
-              <div className="testimonial-content">
-                <p>"The connections I made with other seed savers across Africa have been invaluable. We continue to share seeds and knowledge."</p>
-              </div>
-              <div className="testimonial-author">
-                <h4>Irene Kiplangat</h4>
-                <p>Baringo, 2025 Participant</p>
-              </div>
-            </div>
-            <div className="testimonial-card">
-              <div className="testimonial-content">
-                <p>"This training gave me the tools to advocate for farmers' seed rights in my country. The policy sessions were particularly impactful."</p>
-              </div>
-              <div className="testimonial-author">
-                <h4>Akasa Andembo</h4>
-                <p>Uganda, 2025 Participant</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-};
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="seedschool-gallery" className="sn-section sn-wrap" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" style={{ marginBottom: '2rem' }}>
+        Moments from past classes
+      </h2>
+      <div className="sn-gallery">
+        <img src={groupB} loading="lazy" alt="Participants in group discussion under a large tent" />
+        <img src={groupA} loading="lazy" alt="A group writes ideas on a chart" />
+        <img src={mosaic} loading="lazy" alt="Artwork made from coloured seeds" />
+        <img src={groupC} loading="lazy" alt="Participants sit in a circle on the grass, talking" />
+        <img src={produce} loading="lazy" alt="Baskets of indigenous roots and vegetables on display" />
+      </div>
+      <div className="sn-halves" style={{ marginTop: '2.5rem', alignItems: 'start' }}>
+        <Video id="zCtXqpJgXDk" title="Seed School recap" />
+        <Video id="5JWQw6SEEjw" title="More from Seed School" />
+      </div>
+    </section>
+
+    <Quotes
+      title="What participants say"
+      quotes={[
+        {
+          text: 'The Seed School transformed my understanding of seed sovereignty. I returned to my community and established our first community seed bank.',
+          name: 'Robert Agwank',
+          detail: 'Uganda, 2025 participant',
+        },
+        {
+          text: 'The connections I made with other seed savers across Africa have been invaluable. We continue to share seeds and knowledge.',
+          name: 'Irene Kiplangat',
+          detail: 'Baringo, 2025 participant',
+        },
+        {
+          text: 'This training gave me the tools to advocate for farmers’ seed rights in my country. The policy sessions were particularly impactful.',
+          name: 'Akasa Andembo',
+          detail: 'Uganda, 2025 participant',
+        },
+      ]}
+    />
+  </div>
+);
 
 export default SeedSchool;
