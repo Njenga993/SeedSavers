@@ -1,5 +1,16 @@
 Options -Indexes
 
+# Always use the secure address. Certificate renewal checks are left alone,
+# and so are subdomains.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.)?seedsaverskenya\.org$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://seedsaverskenya.org%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Send page addresses such as /about to the React app, so they open directly
 # and survive a refresh. Limited to the main domain, so subdomains whose
 # folders sit inside public_html are not affected.
